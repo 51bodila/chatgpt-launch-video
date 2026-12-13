@@ -2,6 +2,10 @@
 
 Paste any website link into Codex. Get a launch video.
 
+[![Watch the 20 s launch video this repo made for itself](media/demo-poster.jpg)](media/chatgpt-launch-video-demo.mp4)
+
+This 20 s launch video for the repo was made with the repo itself, by GPT-6.3 Astra in Codex with reasoning set to High, in 20 minutes. It is one continuous shot with no hard cuts, and its moves are timed to the beat of a 120 BPM track. Click the picture to watch it with sound.
+
 One Codex skill that makes launch videos the way OpenAI described making its GPT-6.3 Astra launch film: ideas first, style taken from reference videos, scenes linked into one continuous film, a time budget, and a model that watches and listens to its own render. It runs on HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) and adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
 
 Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
