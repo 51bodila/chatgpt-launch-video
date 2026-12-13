@@ -1,4 +1,4 @@
-# Astra Launch Video
+# ChatGPT Launch Video
 
 Paste any website link into Codex. Get a launch video.
 
@@ -33,7 +33,7 @@ You need [Codex](https://developers.openai.com/codex) (CLI or app), signed in. F
 Open Codex in any folder and paste this prompt. The same text is in [INSTALL-PROMPT.md](INSTALL-PROMPT.md).
 
 ```text
-Set up Astra Launch Video on this computer so I can turn any website link into a launch video. Do the steps in order, show me each result in one line, and ask me before you install any system package or use sudo or admin rights. Use the shell my system has (bash, zsh or PowerShell).
+Set up ChatGPT Launch Video on this computer so I can turn any website link into a launch video. Do the steps in order, show me each result in one line, and ask me before you install any system package or use sudo or admin rights. Use the shell my system has (bash, zsh or PowerShell).
 
 1. Check tools: `node -v`, `npm -v`, `git --version`, `ffmpeg -version`.
    - Node must be 22.19 or newer. If it is missing or older, give me the line for my OS and ask before running it: macOS `brew install node`, Windows `winget install OpenJS.NodeJS.LTS`, Linux the installer from https://nodejs.org/en/download.
@@ -43,7 +43,7 @@ Set up Astra Launch Video on this computer so I can turn any website link into a
 
 2. Install the HyperFrames skills (HeyGen's command for Codex, writes to ~/.agents/skills): `npx hyperframes skills update`
 
-3. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
+3. Install the launch-video skill: `npx skills add https://github.com/51bodila/chatgpt-launch-video --skill launch-video --agent codex --global --yes`
 
 4. Check the setup:
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
@@ -63,7 +63,7 @@ What it installs, and where:
 | Part | Command (from each project's own docs) | Lands in |
 | --- | --- | --- |
 | HyperFrames skills (core set) | `npx hyperframes skills update` | `~/.agents/skills/` |
-| launch-video skill | `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes` | `~/.agents/skills/launch-video/` |
+| launch-video skill | `npx skills add https://github.com/51bodila/chatgpt-launch-video --skill launch-video --agent codex --global --yes` | `~/.agents/skills/launch-video/` |
 
 Codex reads `~/.agents/skills/` in every folder. Start a new Codex session after installing so it loads the new skills. To update, paste the prompt again.
 

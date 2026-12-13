@@ -41,7 +41,7 @@ Codex source `codex-rs/ext/skills/src/host_roots.rs`:
 - `:244-245` repo layer: for each directory from the working folder up to the project root, `<dir>/.agents/skills` (scope Repo). Project root marker defaults to `.git`: `codex-rs/config/src/project_root_markers.rs:5`.
 - Skills with the same name in two roots are both counted (`codex-rs/skills/src/name_counts.rs`), not merged.
 
-So a Codex session started inside `~/astra-launch-video` (a git clone) loads `.agents/skills/launch-video/SKILL.md` with no install. To use it from any folder it must be in `~/.agents/skills/launch-video/`. The prompt does that with the installer's documented local-path source (vercel-labs/skills `docs/commands.md:46-47`, `npx skills add ./my-local-skills`) and `--skill` (`docs/commands.md`, "skills add" options): `npx skills add ~/astra-launch-video --skill launch-video --agent codex --global --yes`. The installer searches `.agents/skills/` in a source (`docs/creating-skills.md`, skill-discovery list).
+So a Codex session started inside `~/chatgpt-launch-video` (a git clone) loads `.agents/skills/launch-video/SKILL.md` with no install. To use it from any folder it must be in `~/.agents/skills/launch-video/`. The prompt does that with the installer's documented local-path source (vercel-labs/skills `docs/commands.md:46-47`, `npx skills add ./my-local-skills`) and `--skill` (`docs/commands.md`, "skills add" options): `npx skills add ~/chatgpt-launch-video --skill launch-video --agent codex --global --yes`. The installer searches `.agents/skills/` in a source (`docs/creating-skills.md`, skill-discovery list).
 
 `docs/skills.md:3` in openai/codex only links to https://developers.openai.com/codex/skills (not read; no browser).
 
