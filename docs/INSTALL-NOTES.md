@@ -5,7 +5,6 @@ Evidence behind every command in `INSTALL-PROMPT.md` and the README. Checked on 
 | Source | Commit | Date |
 | --- | --- | --- |
 | heygen-com/hyperframes | `2d7ee509f605c30634f6eafbd4c8fce22134e7ea` | 2026-12-13 |
-| greensock/gsap-skills | `aed9cfd3277740755f6bfc1155c7aa645403b760` | 2026-04-21 |
 | openai/codex | `ef5c0178b76343c8727a907f4ea56066b95fc2a7` | 2026-12-13 |
 | vercel-labs/skills (the `npx skills` installer) | `d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3` | 2026-12-11 |
 
@@ -27,14 +26,11 @@ Official Codex path: `npx hyperframes skills update`.
 - Test render flags: `skills/hyperframes-cli/references/init-and-scaffold.md` "init" block (`--skip-skills`, `--non-interactive`); `skills/hyperframes-cli/references/preview-render.md:106` (`render ./my-video --output ./out.mp4`) and the `--quality draft` line below it.
 - FFmpeg install lines: `docs/help.mdx:311-327` (macOS `brew install ffmpeg`, Ubuntu or Debian `sudo apt install ffmpeg`, Windows: download from ffmpeg.org and add `bin` to PATH; then `npx hyperframes doctor`).
 
-## 2. GSAP skills for Codex
+## 2. The `npx skills` installer (used for the launch-video skill)
 
-- `README.md:37-43` "npx skills (recommended)", works with Codex: `npx skills add https://github.com/greensock/gsap-skills`.
-- `README.md:45-49` "To target one explicitly ... pass `--agent`".
-- `README.md:66-71` manual copy table lists Codex at `~/.codex/skills/` (the older location; still read, see 3).
 - Flags from the installer's own docs (vercel-labs/skills `docs/commands.md:77-83`): `-g, --global` "Install to user directory instead of project", `-a, --agent` "e.g. `claude-code`, `codex`", `-y, --yes` "Skip all confirmation prompts". `docs/agents.md:19`: Codex project dir `.agents/skills/`, global dir `~/.agents/skills/`. Source: `src/agents/definitions.ts:326-333` (`globalSkillsDir: '.agents/skills'`).
-
-Command used: `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes`.
+- Local paths and Git URLs are both valid sources (`docs/commands.md:9`, `:46-47`). Skill folders are found in each agent's project skills dir, which includes `.agents/skills` (`src/skills/discovery.ts`, `AGENT_PROJECT_SKILL_DIRS`).
+- GreenSock's GSAP agent skills were dropped on 2026-12-13. HyperFrames documents GSAP itself (`skills/hyperframes/references/runtimes.md:3`, full reference via `npx hyperframes docs gsap`) and its docs never ask for them.
 
 ## 3. How Codex finds the launch-video skill
 

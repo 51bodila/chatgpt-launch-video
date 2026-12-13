@@ -5,7 +5,6 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 | Upstream repo | URL | License | Commit (`git log -1 --format=%H`) |
 | --- | --- | --- | --- |
 | HyperFrames | github.com/heygen-com/hyperframes | Apache-2.0 (`LICENSE`) | `2d7ee509f605c30634f6eafbd4c8fce22134e7ea` |
-| GSAP skills | github.com/greensock/gsap-skills | MIT (`LICENSE` L1-3) | `aed9cfd3277740755f6bfc1155c7aa645403b760` |
 
 ## HyperFrames commands
 
@@ -62,22 +61,20 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 | Container morph as a transition | `skills/hyperframes/references/motion.md` L37 |
 | Seeing motion between frames: `keyframes`, `snapshot --range` | `skills/hyperframes/references/motion.md` L66-72 |
 
-## GSAP skills
+## GSAP
 
 | Skill step | Item | Upstream source |
 | --- | --- | --- |
-| 0 | Install: `npx skills add https://github.com/greensock/gsap-skills` with `--agent codex --global --yes` (flags from the vercel-labs/skills installer docs, see `docs/INSTALL-NOTES.md`) | `README.md` L37-49 |
-| 6 | `gsap-core` (eases, stagger) | `skills/gsap-core/SKILL.md` L2-3 |
-| 6 | `gsap-timeline` (position parameter, nesting) | `skills/gsap-timeline/SKILL.md` L2-3 |
-| 6 | `gsap-plugins` (SplitText, CustomEase and others) | `skills/gsap-plugins/SKILL.md` L2-3 |
-| 6 | `gsap-performance` | `skills/gsap-performance/SKILL.md` L2-3 |
+| 6 | Motion polish: `/hyperframes` references/motion.md and references/runtimes.md; full GSAP reference via `npx hyperframes docs gsap` | HyperFrames `skills/hyperframes/references/runtimes.md` L3-7; `skills/hyperframes/references/motion.md` L7-12 |
+
+GreenSock's separate GSAP agent skills are not used: HyperFrames documents GSAP itself and its docs never ask for them.
 
 ## Skill file format
 
 | Item | Upstream source |
 | --- | --- |
 | Codex auto-discovers project skills in `.agents/skills/` | HyperFrames `.agents/skills/README.md` L3-5 |
-| Folder + `SKILL.md` with `name` / `description` front matter | HyperFrames `.agents/skills/changelog-video/SKILL.md` L1-7; GSAP `AGENTS.md` L12-16 |
+| Folder + `SKILL.md` with `name` / `description` front matter | HyperFrames `.agents/skills/changelog-video/SKILL.md` L1-7 |
 
 ## Not from upstream
 

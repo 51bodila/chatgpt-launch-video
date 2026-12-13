@@ -8,15 +8,13 @@ Set up Astra Launch Video on this computer so I can turn any website link into a
 
 2. Install the HyperFrames skills (HeyGen's command for Codex, writes to ~/.agents/skills): `npx hyperframes skills update`
 
-3. Install the GSAP skills (GreenSock's official skills): `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes`
+3. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
 
-4. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
-
-5. Check the setup:
+4. Check the setup:
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
    - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
 
-6. Finish:
+5. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
    - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it for my next message.

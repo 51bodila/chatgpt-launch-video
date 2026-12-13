@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook that turns a website URL into a launch video by delegating to HeyGen HyperFrames (Apache-2.0) and the official GSAP skills (MIT). These rules apply to every change and every run. The run-time rules are also inside the skill ("Rules for every run"), so they travel with the installed copy.
+This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook that turns a website URL into a launch video by delegating to HeyGen HyperFrames (Apache-2.0). These rules apply to every change and every run. The run-time rules are also inside the skill ("Rules for every run"), so they travel with the installed copy.
 
 ## No invented tools
 
@@ -25,6 +25,6 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 ## Licenses and rights
 
 - HyperFrames is Apache-2.0: if you copy any upstream file, keep its license text, mark your changes, and do not use HeyGen's names or marks to imply endorsement.
-- gsap-skills is MIT (Copyright GreenSock): keep the copyright and license notice with any copied portion. The GSAP library itself ships under its own license, separate from the skills.
+- The GSAP library that HyperFrames uses ships under GreenSock's own license.
 - Pro features (`/reverse-any-video`, `/style-sampling`) and paid HeyGen media run on the user's own plan. Never run `billing` commands for the user.
 - Use a reference video only if the user has the right to; take its grammar, never its content.

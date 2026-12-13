@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Turn any website URL into a finished launch, promo or product video, exported as MP4s ready for X. Use when the user pastes a website link and asks for a launch video, promo, product video, teaser or "a video for this site". A strict runbook over the official HyperFrames skills (/hyperframes, /hyperframes-cli, /media-use) and the official GSAP skills; it adds no tools of its own.
+description: Turn any website URL into a finished launch, promo or product video, exported as MP4s ready for X. Use when the user pastes a website link and asks for a launch video, promo, product video, teaser or "a video for this site". A strict runbook over the official HyperFrames skills (/hyperframes, /hyperframes-cli, /media-use); it adds no tools of its own.
 ---
 
 # Launch video from a URL
@@ -16,7 +16,7 @@ This skill owns the order of steps and the stops. How to write, check and render
 
 ## 0. Setup
 
-- Load `/hyperframes` first, then `/hyperframes-cli` and `/media-use`. If one is missing, tell the user to run the two official installs, `npx hyperframes skills update` (HyperFrames core skills into `~/.agents/skills`) and `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes`, then start a new Codex session. Ask before running them yourself.
+- Load `/hyperframes` first, then `/hyperframes-cli` and `/media-use`. If one is missing, tell the user to run the official install, `npx hyperframes skills update` (HyperFrames core skills into `~/.agents/skills`), then start a new Codex session. Ask before running it yourself.
 - Every `npx hyperframes <command>` below means the launcher form from `/hyperframes`: `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command>`, run inside the project folder. Codex has no TTY, so pin the release with `--cli-version <exact-version>` as `/hyperframes-cli` references/unattended.md says. Never run a project's own scripts instead.
 - Run `npx hyperframes doctor --json` and gate on `.ok`. If FFmpeg or FFprobe is not ok, give the user its hint now. If Chrome is missing or will not start, run `npx hyperframes browser ensure` (or set `HYPERFRAMES_BROWSER_PATH` to an installed Chrome).
 - Work in `launch-video/<site-slug>/`. Write nothing outside it.
@@ -89,7 +89,7 @@ Build strictly to the `/hyperframes` Contract, "Keep it editable" and Work loop.
 - **Remake of the reference video itself**: `/reverse-any-video` (HyperFrames Pro; only videos the user has the right to use).
 - **One of the five named proven styles**: `/style-sampling` (HyperFrames Pro).
 - **Music, sound effects, logo or any media**: `/media-use`. Before hand-writing a named effect, transition or card, search `/hyperframes-registry`.
-- **Motion polish**: load `gsap-core` (eases, stagger) and `gsap-timeline` (position parameter, nesting); `gsap-plugins` only for a plugin a scene needs; `gsap-performance` if preview stutters. Where GSAP advice and the `/hyperframes` contract differ (scroll, repeats, random, timers), the contract wins.
+- **Motion polish**: references/motion.md (timing, eases, springs, stagger) and references/runtimes.md (GSAP inside HyperFrames). For any GSAP API detail, read the full GSAP reference that ships with the CLI: `npx hyperframes docs gsap`.
 - **Formats**: build the first requested format first, with `data-width`/`data-height` on the root and every scene host set to it. For each other format, copy the finished project to a sibling folder, set the new size and re-lay out every scene for that frame. Never squeeze, crop or letterbox one format into another (references/types/vertical.md).
 
 ## 7. Check, preview, render
@@ -143,4 +143,4 @@ Leave the preview running while the user is still editing; otherwise stop it wit
 
 ## Sources
 
-Upstream: HeyGen HyperFrames (Apache-2.0) `skills/hyperframes`, `skills/hyperframes-cli`, `skills/media-use`, `skills/reverse-any-video`, `skills/style-sampling`; GreenSock gsap-skills (MIT) `skills/gsap-*`. Exact files, lines and commits: `docs/SOURCES.md`. FFmpeg and FFprobe flags are standard FFmpeg options, not HyperFrames commands.
+Upstream: HeyGen HyperFrames (Apache-2.0) `skills/hyperframes`, `skills/hyperframes-cli`, `skills/media-use`, `skills/reverse-any-video`, `skills/style-sampling`. The videos animate with GSAP by GreenSock, which HyperFrames brings with it. Exact files, lines and commits: `docs/SOURCES.md`. FFmpeg and FFprobe flags are standard FFmpeg options, not HyperFrames commands.

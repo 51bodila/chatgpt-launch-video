@@ -2,7 +2,7 @@
 
 Paste any website link into Codex. Get a launch video.
 
-One Codex skill that runs HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) and the official [GreenSock GSAP skills](https://github.com/greensock/gsap-skills) in a fixed order: capture the site, pitch, storyboard, build, render, review, export for X. It adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
+One Codex skill that runs HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) in a fixed order: capture the site, pitch, storyboard, build, render, review, export for X. It adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
 
 Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
 
@@ -11,7 +11,7 @@ Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
 HyperFrames is the engine, but on its own it is hard to set up for a first video:
 
 - It needs Node 22.19+, FFmpeg on your PATH and a headless Chrome. The install prompt below checks all three and gives the fix for your OS.
-- The skills install separately (HyperFrames, then GSAP), and the copy in the Codex plugin list is an older release. The prompt installs the current ones with each project's own command.
+- The skills install separately, and the copy in the Codex plugin list is an older release. The prompt installs the current ones with HeyGen's own command.
 - `hyperframes capture <url>` only collects the material (screenshots, copy, logos, colors, fonts). It does not make the video. The launch-video skill is the step-by-step runbook from that capture to a finished, checked MP4.
 
 ## How it works
@@ -41,15 +41,13 @@ Set up Astra Launch Video on this computer so I can turn any website link into a
 
 2. Install the HyperFrames skills (HeyGen's command for Codex, writes to ~/.agents/skills): `npx hyperframes skills update`
 
-3. Install the GSAP skills (GreenSock's official skills): `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes`
+3. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
 
-4. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
-
-5. Check the setup:
+4. Check the setup:
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
    - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
 
-6. Finish:
+5. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
    - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it for my next message.
@@ -61,7 +59,6 @@ What it installs, and where:
 | Part | Command (from each project's own docs) | Lands in |
 | --- | --- | --- |
 | HyperFrames skills (core set) | `npx hyperframes skills update` | `~/.agents/skills/` |
-| GSAP skills | `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes` | `~/.agents/skills/` |
 | launch-video skill | `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes` | `~/.agents/skills/launch-video/` |
 
 Codex reads `~/.agents/skills/` in every folder. Start a new Codex session after installing so it loads the new skills. To update, paste the prompt again.
@@ -131,10 +128,10 @@ HyperFrames skills ask once before sending a usage note to HeyGen. Say no to ski
 | Part | By | License |
 | --- | --- | --- |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) (CLI and skills) | HeyGen | Apache-2.0 |
-| [GSAP skills](https://github.com/greensock/gsap-skills) | GreenSock | MIT |
+| [GSAP](https://gsap.com) (animation library, comes with HyperFrames) | GreenSock | GreenSock's own license |
 | This repo (launch-video skill, install prompt, docs) | 51bodila | MIT, see [LICENSE](LICENSE) |
 
-This repo does not copy HyperFrames or GSAP files; the install prompt fetches them from their own sources. The GSAP library used in the videos ships under its own license. HeyGen and HyperFrames are HeyGen's names and marks. This project is not made or endorsed by HeyGen or GreenSock.
+This repo does not copy HyperFrames or GSAP files; the install prompt fetches them from their own sources. HeyGen and HyperFrames are HeyGen's names and marks. This project is not made or endorsed by HeyGen or GreenSock.
 
 Every command the skill uses, with its upstream file and line: [docs/SOURCES.md](docs/SOURCES.md). Install evidence: [docs/INSTALL-NOTES.md](docs/INSTALL-NOTES.md).
 
