@@ -1,0 +1,86 @@
+# Sources
+
+Everything the `launch-video` skill relies on, traced to the upstream file and line. Paths are relative to each upstream repo root. Line numbers are for the commits below; re-check them when you bump a commit.
+
+| Upstream repo | URL | License | Commit (`git log -1 --format=%H`) |
+| --- | --- | --- | --- |
+| HyperFrames | github.com/heygen-com/hyperframes | Apache-2.0 (`LICENSE`) | `2d7ee509f605c30634f6eafbd4c8fce22134e7ea` |
+| GSAP skills | github.com/greensock/gsap-skills | MIT (`LICENSE` L1-3) | `aed9cfd3277740755f6bfc1155c7aa645403b760` |
+
+## HyperFrames commands
+
+| Skill step | Command or flag | Upstream source |
+| --- | --- | --- |
+| 0 | Install skills for Codex: `npx hyperframes skills update` (writes `~/.agents/skills`); new Codex session after install | `docs/guides/with-codex.mdx` L12-16, L36 |
+| 0 | Launcher: `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command>`, run in the project | `skills/hyperframes/SKILL.md` L6; `skills/hyperframes/references/plugin-installation.md` L3-15 |
+| 0 | No TTY: pin with `--cli-version <exact-version>` | `skills/hyperframes-cli/SKILL.md` L12; `skills/hyperframes-cli/references/unattended.md` L14 |
+| 0 | `browser ensure`; `HYPERFRAMES_BROWSER_PATH` | `skills/hyperframes-cli/SKILL.md` L79; `skills/hyperframes-cli/references/doctor-browser.md` L19, L32, L73 |
+| 0 | `doctor --json`, gate on `ok` | `skills/hyperframes/SKILL.md` L48; `skills/hyperframes-cli/SKILL.md` L79; `skills/hyperframes-cli/references/doctor-browser.md` L9, L61 |
+| 1 | Usage-note sentence before the first CLI call | `skills/hyperframes/SKILL.md` L8 |
+| 1, 4 | "No stops" mode: take the recommendation, build, render | `skills/hyperframes/SKILL.md` L50, L52; `skills/hyperframes/references/story.md` L30 |
+| 2 | `capture <url> --json -o <dir>` | `skills/hyperframes-cli/references/init-and-scaffold.md` L43-45; `skills/hyperframes/SKILL.md` L14 |
+| 2 | `--timeout`, `--capture-budget` | `skills/hyperframes-cli/references/init-and-scaffold.md` L49-50, L56-61; `skills/hyperframes/references/film.md` L16 |
+| 2 | JSON `ok`, warnings, `lastPhase` | `skills/hyperframes-cli/references/init-and-scaffold.md` L63-65 |
+| 2 | Hard stop: non-zero exit, `ok: false`, `BLOCKED.md`; no inference from partial files; fresh folder per retry | `skills/hyperframes-cli/references/init-and-scaffold.md` L67-71; `skills/hyperframes-cli/SKILL.md` L83; `skills/hyperframes/references/look.md` L15 |
+| 2 | "very little text content" + empty asset catalog = unusable | `skills/hyperframes/references/film.md` L17 |
+| 2 | Capture output is a normal project you can lint, preview, render | `skills/hyperframes-cli/references/init-and-scaffold.md` L54 |
+| 3 | Capture outputs: `screenshots/full-page.png`, `scroll-*.png`, `extracted/visible-text.txt`, `extracted/tokens.json`, `extracted/design-styles.json`, logos | `skills/hyperframes/references/film.md` L14; `skills/hyperframes/references/look.md` L15 |
+| 3 | Accent selection, no `#0000EE`, fonts and weights; `logo-*.svg` is a guess | `skills/hyperframes/references/film.md` L17-18 |
+| 3 | `media-use resolve --type logo --intent "<brand> logo" --project <dir>` | `skills/media-use/SKILL.md` L15, L27; `skills/reverse-any-video/SKILL.md` L26 |
+| 3 | Claims trace to the source, verbatim; nothing derived | `skills/hyperframes/references/story.md` L12-13, L87 |
+| 4 | Three storylines, recommendation first, `STORYLINES.md`, one stop, assumption line | `skills/hyperframes/references/story.md` L15-30 |
+| 4, 6 | Launch film shape and real UI | `skills/hyperframes/references/types/launch.md` L3, L9-11, L37 |
+| 5 | `SPEC.md` | `skills/hyperframes/SKILL.md` L50; `skills/hyperframes/references/spec.md` L5 |
+| 5 | `STORYBOARD.md` frame sections | `skills/hyperframes/references/storyboard-format.md` L22; `skills/hyperframes/references/storyboard.md` L36 |
+| 5 | Pose a shot in `index.html`; `snapshot --at <t> --no-end -o boards/stills` | `skills/hyperframes/references/storyboard.md` L11-12 |
+| 6 | Contract, "Keep it editable", Work loop, "What to read" | `skills/hyperframes/SKILL.md` L18-33, L35-43, L45-52, L62-81 |
+| 6 | Use the site's screenshots; rebuild only what moves | `skills/hyperframes/references/film.md` L15 |
+| 6 | Reference video = grammar, never content; `snapshot --at <t,...> --against <ref.mp4>` | `skills/hyperframes/references/look.md` L21-23; `skills/hyperframes-cli/SKILL.md` L23 |
+| 6 | `/reverse-any-video` for remaking a video (Pro; rights) | `skills/hyperframes/SKILL.md` L66; `skills/reverse-any-video/SKILL.md` L3, L12, L14 |
+| 6 | `/style-sampling` for the five named styles (Pro); other styles route to look.md | `skills/hyperframes/SKILL.md` L67; `skills/style-sampling/SKILL.md` L3, L16, L30 |
+| 6 | `/media-use` for media; `/hyperframes-registry` before hand-writing effects | `skills/hyperframes/SKILL.md` L16 |
+| 6 | `data-width` / `data-height` on root and scene hosts | `skills/hyperframes/references/format.md` L13-30, L67 |
+| 6 | Recompose per aspect, never squeeze | `skills/hyperframes/references/types/vertical.md` L3 |
+| 6 | GSAP inside HyperFrames: paused timeline, registered last, time-based only | `skills/hyperframes/SKILL.md` L24-25; `skills/hyperframes/references/runtimes.md` L3, L7 |
+| 7 | `lint` | `skills/hyperframes-cli/SKILL.md` L36; `skills/hyperframes-cli/references/lint-validate-inspect.md` L3 |
+| 7 | `check --json` | `skills/hyperframes-cli/SKILL.md` L37; `skills/hyperframes-cli/references/lint-validate-inspect.md` L33 |
+| 7 | `snapshot --review` | `skills/hyperframes/references/review.md` L8; `skills/hyperframes-cli/references/lint-validate-inspect.md` L127, L136 |
+| 7 | `preview --background`, verify HTTP 200, `#project/<name>` URL, `preview --stop` | `skills/hyperframes-cli/SKILL.md` L39; `skills/hyperframes-cli/references/preview-render.md` L8, L18-26; `skills/hyperframes/SKILL.md` L58 |
+| 7 | `render --quality draft|delivery -o <file>`; render only after approval or no-stops | `skills/hyperframes-cli/SKILL.md` L40, L65; `skills/hyperframes-cli/references/preview-render.md` L102-111, L122-124 |
+| 7 | Verify render with `ffprobe` (duration, width, height) | `skills/hyperframes-cli/SKILL.md` L40; `skills/hyperframes-cli/references/unattended.md` L22 |
+| 8 | `snapshot --range START,END --frames 8` | `skills/hyperframes-cli/references/lint-validate-inspect.md` L125; `skills/hyperframes/references/review.md` L9; `skills/hyperframes/references/motion.md` L72 |
+| 8 | `audio <video> --json`; -16 to -14 LUFS, true peak <= -1 dBTP; "measured, not heard" | `skills/hyperframes/references/review.md` L10; `skills/hyperframes/references/sound.md` L44 |
+| 8 | Review notes format, P0 first, second pass only for open P0s, `REVIEW.md` | `skills/hyperframes/references/review.md` L32-49 |
+| 9 | HyperFrames MP4 render already writes `+faststart` and 4:2:0 by default | `packages/engine/src/services/chunkEncoder.ts` L925-927; `skills/hyperframes-cli/references/preview-render.md` L134 |
+
+## Motion rules (SKILL.md "Rules for every run" and AGENTS.md)
+
+| Rule | Upstream source |
+| --- | --- |
+| Move timing, motion blur, ease by role, springs, exits shorter, overlap, stagger | `skills/hyperframes/references/motion.md` L7-12 |
+| Defaults that look generated (idle loops, creeping scale, fade-and-slide-up) | `skills/hyperframes/references/motion.md` L27 |
+| Container morph as a transition | `skills/hyperframes/references/motion.md` L37 |
+| Seeing motion between frames: `keyframes`, `snapshot --range` | `skills/hyperframes/references/motion.md` L66-72 |
+
+## GSAP skills
+
+| Skill step | Item | Upstream source |
+| --- | --- | --- |
+| 0 | Install: `npx skills add https://github.com/greensock/gsap-skills` with `--agent codex --global --yes` (flags from the vercel-labs/skills installer docs, see `docs/INSTALL-NOTES.md`) | `README.md` L37-49 |
+| 6 | `gsap-core` (eases, stagger) | `skills/gsap-core/SKILL.md` L2-3 |
+| 6 | `gsap-timeline` (position parameter, nesting) | `skills/gsap-timeline/SKILL.md` L2-3 |
+| 6 | `gsap-plugins` (SplitText, CustomEase and others) | `skills/gsap-plugins/SKILL.md` L2-3 |
+| 6 | `gsap-performance` | `skills/gsap-performance/SKILL.md` L2-3 |
+
+## Skill file format
+
+| Item | Upstream source |
+| --- | --- |
+| Codex auto-discovers project skills in `.agents/skills/` | HyperFrames `.agents/skills/README.md` L3-5 |
+| Folder + `SKILL.md` with `name` / `description` front matter | HyperFrames `.agents/skills/changelog-video/SKILL.md` L1-7; GSAP `AGENTS.md` L12-16 |
+
+## Not from upstream
+
+- The FFmpeg contact-sheet line (step 8) and the X export line (step 9) use standard FFmpeg options (`fps`, `scale`, `tile`, `setsar`, `libx264`, `-profile:v high`, `-pix_fmt yuv420p`, `-movflags +faststart`). HyperFrames lists FFmpeg as a required dependency and uses it for frame QA (`skills/hyperframes-cli/SKILL.md` L12; `.agents/skills/README.md` L43) but documents neither line.
+- The GSAP fallback in "If something breaks" (load the `gsap.min.js` that ships in the HyperFrames CLI package under `dist/vendor/npm/gsap@<version>/dist/` when `cdn.jsdelivr.net` is blocked) comes from our own test run with CLI 0.10.41, not from the upstream docs.
+- The three-attempt cap on capture retries (step 2) and the two-round cap on fixes (step 8) are this repo's policy. Upstream requires a fresh folder per retry and a second review pass only while a P0 is open.

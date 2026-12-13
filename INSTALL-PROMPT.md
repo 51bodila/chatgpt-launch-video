@@ -1,0 +1,23 @@
+Set up Astra Launch Video on this computer so I can turn any website link into a launch video. Do the steps in order, show me each result in one line, and ask me before you install any system package or use sudo or admin rights. Use the shell my system has (bash, zsh or PowerShell).
+
+1. Check tools: `node -v`, `npm -v`, `git --version`, `ffmpeg -version`.
+   - Node must be 22.19 or newer. If it is missing or older, give me the line for my OS and ask before running it: macOS `brew install node`, Windows `winget install OpenJS.NodeJS.LTS`, Linux the installer from https://nodejs.org/en/download.
+   - FFmpeg missing: macOS `brew install ffmpeg`, Windows `winget install Gyan.FFmpeg`, Ubuntu, Debian or WSL `sudo apt install ffmpeg`.
+   - git missing: macOS `xcode-select --install`, Windows `winget install Git.Git`, Linux `sudo apt install git`.
+   - After an install, if the tool is still not found, tell me to open a new terminal or Codex session and paste this prompt again.
+
+2. Install the HyperFrames skills (HeyGen's command for Codex, writes to ~/.agents/skills): `npx hyperframes skills update`
+
+3. Install the GSAP skills (GreenSock's official skills): `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes`
+
+4. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
+
+5. Check the setup:
+   - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
+   - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
+
+6. Finish:
+   - Tell me in a short list what got installed and where.
+   - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
+   - Read ~/.agents/skills/launch-video/SKILL.md now and follow it for my next message.
+   - Then ask me exactly: "Send me any website link."

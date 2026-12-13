@@ -1,0 +1,141 @@
+# Astra Launch Video
+
+Paste any website link into Codex. Get a launch video.
+
+One Codex skill that runs HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) and the official [GreenSock GSAP skills](https://github.com/greensock/gsap-skills) in a fixed order: capture the site, pitch, storyboard, build, render, review, export for X. It adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
+
+Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
+
+## Why this repo
+
+HyperFrames is the engine, but on its own it is hard to set up for a first video:
+
+- It needs Node 22.19+, FFmpeg on your PATH and a headless Chrome. The install prompt below checks all three and gives the fix for your OS.
+- The skills install separately (HyperFrames, then GSAP), and the copy in the Codex plugin list is an older release. The prompt installs the current ones with each project's own command.
+- `hyperframes capture <url>` only collects the material (screenshots, copy, logos, colors, fonts). It does not make the video. The launch-video skill is the step-by-step runbook from that capture to a finished, checked MP4.
+
+## How it works
+
+1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors and fonts. A blocked or failed capture stops the run. Nothing is made up to fill the gap.
+2. **Brief and pitch.** Codex writes a short brief using only the site's own words, then pitches three storylines. You pick one.
+3. **Storyboard.** Codex writes a scene list and shows you one finished still frame. You approve it or ask for changes.
+4. **Build and render.** Codex builds the HyperFrames project, animates it with GSAP, lints and checks it, opens a live preview, and renders the MP4 locally.
+5. **Review and export.** Codex reviews the render frame by frame and measures the sound, fixes what it finds (two rounds at most), and exports MP4 files ready for X.
+
+Say "just make it" to skip the two stops (steps 2 and 3) and get the video with default choices.
+
+## Install
+
+You need [Codex](https://developers.openai.com/codex) (CLI or app), signed in. For GPT-6.3 Astra, update Codex to the latest version (`npm i -g @openai/codex@latest`) and pick the model with `/model` or `codex -m gpt-6.3-astra`.
+
+Open Codex in any folder and paste this prompt. The same text is in [INSTALL-PROMPT.md](INSTALL-PROMPT.md).
+
+```text
+Set up Astra Launch Video on this computer so I can turn any website link into a launch video. Do the steps in order, show me each result in one line, and ask me before you install any system package or use sudo or admin rights. Use the shell my system has (bash, zsh or PowerShell).
+
+1. Check tools: `node -v`, `npm -v`, `git --version`, `ffmpeg -version`.
+   - Node must be 22.19 or newer. If it is missing or older, give me the line for my OS and ask before running it: macOS `brew install node`, Windows `winget install OpenJS.NodeJS.LTS`, Linux the installer from https://nodejs.org/en/download.
+   - FFmpeg missing: macOS `brew install ffmpeg`, Windows `winget install Gyan.FFmpeg`, Ubuntu, Debian or WSL `sudo apt install ffmpeg`.
+   - git missing: macOS `xcode-select --install`, Windows `winget install Git.Git`, Linux `sudo apt install git`.
+   - After an install, if the tool is still not found, tell me to open a new terminal or Codex session and paste this prompt again.
+
+2. Install the HyperFrames skills (HeyGen's command for Codex, writes to ~/.agents/skills): `npx hyperframes skills update`
+
+3. Install the GSAP skills (GreenSock's official skills): `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes`
+
+4. Install the launch-video skill: `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes`
+
+5. Check the setup:
+   - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
+   - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
+
+6. Finish:
+   - Tell me in a short list what got installed and where.
+   - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
+   - Read ~/.agents/skills/launch-video/SKILL.md now and follow it for my next message.
+   - Then ask me exactly: "Send me any website link."
+```
+
+What it installs, and where:
+
+| Part | Command (from each project's own docs) | Lands in |
+| --- | --- | --- |
+| HyperFrames skills (core set) | `npx hyperframes skills update` | `~/.agents/skills/` |
+| GSAP skills | `npx skills add https://github.com/greensock/gsap-skills --agent codex --global --yes` | `~/.agents/skills/` |
+| launch-video skill | `npx skills add https://github.com/51bodila/astra-launch-video --skill launch-video --agent codex --global --yes` | `~/.agents/skills/launch-video/` |
+
+Codex reads `~/.agents/skills/` in every folder. Start a new Codex session after installing so it loads the new skills. To update, paste the prompt again.
+
+## Usage
+
+Open Codex in an empty folder (the skill writes its projects to `launch-video/<site>/` there) and type:
+
+```text
+$launch-video make a 20 s launch video for https://linear.app
+```
+
+```text
+$launch-video same site, in the style of this video: ~/Downloads/reference.mp4
+```
+
+```text
+$launch-video 15 s teaser for https://example.com, 1080x1920 only, just make it
+```
+
+Codex asks its questions in one message (link, optional reference video, length, formats, a line that must appear), then follows the steps above. At the end you get the path of each exported MP4, the project folders and the preview URL.
+
+## Requirements
+
+- Codex, signed in with ChatGPT or an OpenAI API key. Usage bills to that account.
+- Node.js 22.19 or newer, with npm.
+- FFmpeg and FFprobe.
+- git.
+- Chrome for rendering. HyperFrames finds it or downloads its own (`npx hyperframes browser ensure`).
+- An internet connection for installs and captures.
+
+`npx hyperframes doctor` checks Node, FFmpeg, Chrome, memory and disk, and says what to fix.
+
+## Formats for X
+
+Each size is its own render, laid out for that frame, never cropped or letterboxed from another size.
+
+| Use on X | Size | Aspect |
+| --- | --- | --- |
+| Feed post (default) | 1080x1350 | 4:5 |
+| Wide post (default) | 1920x1080 | 16:9 |
+| Square | 1080x1080 | 1:1 |
+| Vertical | 1080x1920 | 9:16 |
+
+The export step re-encodes each render to H.264 (high profile, yuv420p, square pixels), AAC audio at 128 kb/s and 48 kHz, with faststart, and checks the result with `ffprobe`.
+
+## Limits
+
+- Sites behind a login or bot protection stop the capture. HyperFrames writes `BLOCKED.md` and the run stops. Try another public page of the same site.
+- HeyGen says a launch video takes the agent about 10 to 15 minutes to build. Each render then takes from about half a minute to several minutes, depending on your computer, length and quality.
+- AI captions for captured images are optional and need a `GEMINI_API_KEY`. Without a key, capture still works and describes images from alt text, headings and file names.
+- Matching a reference video's style uses the standard HyperFrames workflow. Remaking the reference itself (`/reverse-any-video`) and the five named styles (`/style-sampling`) are paid HyperFrames Pro features on your own HeyGen plan. Use only videos you have the right to use.
+- The video only states what the site states. No invented features, numbers or customers.
+
+## Troubleshooting
+
+- **Chrome missing:** `npx hyperframes browser ensure`.
+- **FFmpeg installed but not found:** open a new terminal or Codex session, then `npx hyperframes doctor`.
+- **No motion in the preview, console says GSAP failed to load:** your network blocks `cdn.jsdelivr.net`. Ask Codex to use the GSAP copy that ships inside the HyperFrames CLI package instead (the skill has the steps).
+
+## Privacy
+
+HyperFrames skills ask once before sending a usage note to HeyGen. Say no to skip it. To turn HyperFrames telemetry off everywhere, set `HYPERFRAMES_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`, or run `npx hyperframes telemetry disable`. The `npx skills` installer also collects anonymous usage data; set `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` to turn it off.
+
+## Credits and licenses
+
+| Part | By | License |
+| --- | --- | --- |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (CLI and skills) | HeyGen | Apache-2.0 |
+| [GSAP skills](https://github.com/greensock/gsap-skills) | GreenSock | MIT |
+| This repo (launch-video skill, install prompt, docs) | 51bodila | MIT, see [LICENSE](LICENSE) |
+
+This repo does not copy HyperFrames or GSAP files; the install prompt fetches them from their own sources. The GSAP library used in the videos ships under its own license. HeyGen and HyperFrames are HeyGen's names and marks. This project is not made or endorsed by HeyGen or GreenSock.
+
+Every command the skill uses, with its upstream file and line: [docs/SOURCES.md](docs/SOURCES.md). Install evidence: [docs/INSTALL-NOTES.md](docs/INSTALL-NOTES.md).
+
+Follow [@0xCodila](https://x.com/0xCodila) on X.
