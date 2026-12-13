@@ -1,6 +1,4 @@
-# ChatGPT Launch Video
-
-Paste any website link into Codex. Get a launch video.
+![ChatGPT Launch Video. Paste any website link into Codex. Get a launch video + studio.](media/banner.png)
 
 [![Watch the 20 s launch video this repo made for itself](media/demo-poster.jpg)](media/chatgpt-launch-video-demo.mp4)
 
