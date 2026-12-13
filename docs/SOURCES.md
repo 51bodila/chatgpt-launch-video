@@ -10,7 +10,10 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 
 | Skill step | Command or flag | Upstream source |
 | --- | --- | --- |
-| 0 | Install skills for Codex: `npx hyperframes skills update` (writes `~/.agents/skills`); new Codex session after install | `docs/guides/with-codex.mdx` L12-16, L36 |
+| 0 | Install skills for Codex: folder install of the core tier by default (`skills@1.5.13 add <hyperframes URL> --skill <core names> --agent codex --copy --full-depth --yes`), `npx hyperframes skills update` only for a global install; new session only if skills do not show up, then `skills check` | `packages/cli/src/commands/skills.ts` L133-177; `packages/cli/src/utils/skillsManifest.ts` L106-146; `docs/guides/with-codex.mdx` L12-16, L36, L91-92 |
+| 0 | `browser path` (which Chrome renders) | `skills/hyperframes-cli/references/doctor-browser.md` L74, L80 |
+| 0 | Render flags for a stalled or crashing capture: `--no-browser-gpu`, `--workers 1`; heavy compositions can stall on software GL; low memory: fewer workers or draft | `skills/hyperframes-cli/references/preview-render.md` L137, L140, L153; `skills/hyperframes-cli/references/doctor-browser.md` L33 |
+| 0 | Chrome dies at startup inside Codex's macOS sandbox (openai/codex#21292): state the blocker, deliver the checked project, render outside | `skills/hyperframes-cli/references/doctor-browser.md` L34-44 |
 | 0 | Launcher: `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command>`, run in the project | `skills/hyperframes/SKILL.md` L6; `skills/hyperframes/references/plugin-installation.md` L3-15 |
 | 0 | No TTY: pin with `--cli-version <exact-version>` | `skills/hyperframes-cli/SKILL.md` L12; `skills/hyperframes-cli/references/unattended.md` L14 |
 | 0 | `browser ensure`; `HYPERFRAMES_BROWSER_PATH` | `skills/hyperframes-cli/SKILL.md` L79; `skills/hyperframes-cli/references/doctor-browser.md` L19, L32, L73 |
@@ -82,7 +85,7 @@ Source: OpenAI, "What it's like to direct a launch video with GPT-6.3 Astra" (De
 
 | Skill part | What the write-up says |
 | --- | --- |
-| Working mode: Persistent mode | "The entire work happened using "Persistent" mode." Persistent mode "helps the model work on harder tasks over longer time horizons. It's also time aware and great at steering along the way." |
+| Working mode: Persistent mode | "The entire work happened using "Persistent" mode." Persistent mode "helps the model work on harder tasks over longer time horizons. It's also time aware and great at steering along the way." This repo makes it optional: longer, multi-step work at higher reasoning uses more of a plan's limit (OpenAI Help Center, Codex usage, article 20001516). |
 | Working mode: time budget and subagents | "You can use subagents to divide and conquer. In total for all things you have 6.5h" |
 | Step 4: many ideas first | "Astra came back with 14 ideas in 18 minutes." The director "left comments on four ideas and asked Codex to go make the video." |
 | Motion library | "a handful of HyperFrames components [...] created by giving the model references to existing motion videos that we created asking it to break them down into individual scene components. Turns out it's a lot easier to show Codex how we've animated a cursor in the past than to describe how I want a cursor to move." |
@@ -131,4 +134,5 @@ GreenSock's separate GSAP agent skills are not used: HyperFrames documents GSAP 
 
 - The FFmpeg contact-sheet line (step 8) and the X export line (step 9) use standard FFmpeg options (`fps`, `scale`, `tile`, `setsar`, `libx264`, `-profile:v high`, `-pix_fmt yuv420p`, `-movflags +faststart`). HyperFrames lists FFmpeg as a required dependency and uses it for frame QA (`skills/hyperframes-cli/SKILL.md` L12; `.agents/skills/README.md` L43) but documents neither line.
 - The GSAP fallback in "If something breaks" (load the `gsap.min.js` that ships in the HyperFrames CLI package under `dist/vendor/npm/gsap@<version>/dist/` when `cdn.jsdelivr.net` is blocked) comes from our own test run with CLI 0.10.41, not from the upstream docs.
-- The three-attempt cap on capture retries (step 2) and the two-round cap on fixes (step 8) are this repo's policy. Upstream requires a fresh folder per retry and a second review pass only while a P0 is open.
+- The three-attempt cap on capture retries (step 2) and the two-round cap on fixes (step 9) are this repo's policy.
+- Also this repo's policy, from a GPT-6.3 Astra review of a real run (2026-12-13): the reference-grammar list in step 1 (it extends look.md's "grammar, never content"); sparse reading of references (contact sheet and `audio --json` first, native watching only for short ranges); one agent by default, with subagents only when the user allows them; one stop when the request already fixes the story; one format per run by default; delivering a render that already passes the `ffprobe` checks instead of encoding it twice; asking for font files up front and never downloading fonts from unofficial sources; one render at a time; naming certificate (`UNABLE_TO_VERIFY_LEAF_SIGNATURE`) and permission (`EPERM`) errors, which are standard Node.js and OS errors, before fixing them. Upstream requires a fresh folder per retry and a second review pass only while a P0 is open.

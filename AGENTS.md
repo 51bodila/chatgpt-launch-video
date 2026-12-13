@@ -12,7 +12,7 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 - Use the site's real copy, verbatim, and its real logo, colors and fonts from the capture. Never redraw a logo or stand in a colored square for it.
 - Never claim a feature, number, customer or comparison the site does not state. Never derive a number ("40 min to 2 min" is not "20x faster"). If the site does not say it, leave it out.
 - Show the product through its captured screens. Never invent UI; a screen you cannot get is a labelled placeholder.
-- Frame out what works against the product on a captured screen (0 stars or forks, a tiny follower count, an outdated name) by cropping or moving the camera. Never raise a number.
+- Frame out what works against the product or the viewer on a captured screen (0 stars or forks, a tiny follower count, stale dates or names, private data) by cropping or moving the camera. Never raise a number.
 - A failed capture (`ok: false`, non-zero exit, `BLOCKED.md`) is a hard stop. Take nothing from its partial files.
 
 ## Motion quality
@@ -30,4 +30,5 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 - The GSAP library that HyperFrames uses ships under GreenSock's own license.
 - Pro features (`/reverse-any-video`, `/style-sampling`) and paid HeyGen media run on the user's own plan. Never run `billing` commands for the user.
 - Use a reference video only if the user has the right to; take its grammar, never its content.
+- Fonts: the site's own fonts from the capture, a font file the user supplies, or a free font. A specimen image is not a font; never download a font from an unofficial source.
 - The motion library (`~/astra-motion-library/`) holds only motion rebuilt as HyperFrames items: never footage, text, logos, faces or music from a reference video.

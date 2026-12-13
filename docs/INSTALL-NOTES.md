@@ -67,11 +67,13 @@ Codex platforms: `docs/install.md:7` "macOS 12+, Ubuntu 20.04+/Debian 10+, or Wi
 ## Not from upstream
 
 - Node install line: `brew install node` (Homebrew) for macOS, and https://nodejs.org/en/download for other systems. Neither HyperFrames nor Codex documents a Node install command.
-- X sizes in the README come from this repo's skill (`.agents/skills/launch-video/SKILL.md`, step 1 defaults and step 9 export), not from X's own documentation.
+- X sizes in the README come from this repo's skill (`.agents/skills/launch-video/SKILL.md`, step 1 defaults and step 10 export), not from X's own documentation. One size per run by default is this repo's choice.
 
-## Folder install when a global install is refused
+## Folder install (the default since 2026-12-13)
 
-Codex's automatic safety check can refuse `--global` installs because they change instructions for future projects (seen in a GPT-6.3 Astra run, December 2026). The fallback installs into the current folder:
+Codex's automatic safety check can refuse `--global` installs because they change instructions for future projects (seen in a GPT-6.3 Astra run, December 2026), so the prompt installs into the current folder and goes global only when the person asks:
 
-- HyperFrames skills: the same call HyperFrames makes in `packages/cli/src/commands/skills.ts` (pinned `skills@1.5.13`, source `https://github.com/heygen-com/hyperframes`, `--skill '*'` for all skills, `--copy --full-depth --yes`), without `--global` and with `--agent codex`.
+- Skip the HyperFrames install when a `hyperframes` skill already exists in `./.agents/skills` or `~/.agents/skills`.
+- HyperFrames skills: the same call HyperFrames makes in `packages/cli/src/commands/skills.ts` L133-177 (pinned `skills@1.5.13`, source `https://github.com/heygen-com/hyperframes`, one `--skill` per name, `--copy --full-depth --yes`), without `--global` and with `--agent codex`. The names are HyperFrames' core tier, the set `skills update` installs: `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` (`packages/cli/src/utils/skillsManifest.ts` L106-146). `--skill '*'` would also copy the on-demand and repo-internal skills (23 in a test on 2026-12-13), which crowd Codex's skill list.
+- Tested in a clean folder on 2026-12-13: the core install took about 5 s and wrote exactly those six skills to `./.agents/skills/`, with `hyperframes/scripts/plugin-cli.mjs` present; the launch-video install without `--global` wrote `./.agents/skills/launch-video/`.
 - Without `-g, --global` the installer writes to the project (vercel-labs/skills `docs/commands.md`, "Install to user directory instead of project"); the Codex project folder is `.agents/skills/` (`docs/agents.md`).
