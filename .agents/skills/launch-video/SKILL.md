@@ -12,13 +12,15 @@ This skill owns the order of steps and the stops. How to write, check and render
 - Truth: use the site's real copy (verbatim), real logo, colors and fonts from the capture. Never claim a feature, number, customer or comparison the site does not state, and never derive a number. Never redraw a logo or invent UI; show the product through its captured screens.
 - Motion: things have weight. Arrivals land on a long ease-out, exits are faster than entrances, springs move position and size but never opacity or color. No flat 2D warping, morphing or wobble of a still image to fake motion: move real layers, push a camera with parallax, or rebuild the moving part in HTML. No idle floating or pulsing loops. Details: `/hyperframes` references/motion.md.
 - Describe motion, not just looks: every shot in `SPEC.md` and `STORYBOARD.md` says what moves, from where to where, how long, on which ease.
-- Check motion between frames, not only at key frames (step 8).
+- Check motion between frames, not only at key frames (step 9).
+- Sound: every launch video gets a music bed and a few exact sound effects, by `/hyperframes` references/sound.md (step 6). Silence only if the user asks for it.
 
 ## 0. Setup
 
 - Load `/hyperframes` first, then `/hyperframes-cli` and `/media-use`. If one is missing, tell the user to run the official install, `npx hyperframes skills update` (HyperFrames core skills into `~/.agents/skills`), then start a new Codex session. Ask before running it yourself.
 - Every `npx hyperframes <command>` below means the launcher form from `/hyperframes`: `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command>`, run inside the project folder. Codex has no TTY, so pin the release with `--cli-version <exact-version>` as `/hyperframes-cli` references/unattended.md says. Never run a project's own scripts instead.
 - Run `npx hyperframes doctor --json` and gate on `.ok`. If FFmpeg or FFprobe is not ok, give the user its hint now. If Chrome is missing or will not start, run `npx hyperframes browser ensure` (or set `HYPERFRAMES_BROWSER_PATH` to an installed Chrome).
+- Run `npx hyperframes auth status`. If not signed in, add one line to step 1's message: signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), or they can send their own track (`/media-use` "Sign in"). Sound effects need no account.
 - Work in `launch-video/<site-slug>/`. Write nothing outside it.
 
 ## 1. Ask once
@@ -30,6 +32,7 @@ Send one message with every question, then ask nothing more except at the two st
 3. Length (default 20 s).
 4. Formats (default 1080x1350 for the X feed, plus 1920x1080).
 5. A line that must be said or shown (optional).
+6. Their own music track (optional; otherwise music comes from the catalog).
 
 Put the usage-note sentence that `/hyperframes` requires in the same message. If the user said "no questions", "no stops" or "just make it", use the defaults, skip both stops and run to the end.
 
@@ -64,10 +67,11 @@ Look at the screenshots first (`screenshots/full-page.png`, `scroll-*.png`). The
 
 ## 4. Pitch three concepts (stop 1)
 
-Read `/hyperframes` references/types/launch.md and references/story.md section 2. Write three storylines that are three different films (different device and form) and save them in full to `STORYLINES.md`. In chat, give each in two lines:
+Read `/hyperframes` references/types/launch.md and references/story.md section 2. Write three storylines that are three different films (different device and form) and save them in full to `STORYLINES.md`. In chat, give each in three lines:
 
 - Line 1: name, device and form, and exactly what the first two seconds show.
 - Line 2: the beats, `hook -> ... -> end card`.
+- Line 3: its sound: the feel and tempo of the music, the one moment the music changes, which actions get effects (references/story.md section 2, references/sound.md section 1).
 
 Put your recommendation first with a one-clause reason, then one assumption line: length range, formats, music or voice, and any paid item with its free option. Stop until the user picks. In no-stops mode, build your recommendation and name the other two in one line each in the final report.
 
@@ -80,7 +84,17 @@ Put your recommendation first with a one-clause reason, then one assumption line
 
 If the user asks to see every frame, make the full board from references/storyboard.md instead.
 
-## 6. Build
+## 6. Sound: music first, then effects
+
+Follow `/hyperframes` references/sound.md and `/media-use`. The music is the clock, so pick it before you time the build.
+
+1. **Source.** The user's own track comes first. Otherwise use the HeyGen catalog (needs the free sign-in from step 0). With no source at all, deliver silent and say in one line how to add music. Never write music in code (sound.md section 3).
+2. **Pick by feel and tempo, not subject:** `npx hyperframes media-use resolve --type bgm --intent "<feel and tempo, e.g. confident minimal pulse building to a bright drop, 120 bpm>" --candidates --project <dir>`. Read a few, keep one. Enter at its strongest bar, never a quiet intro; library tracks are 15-30 s loops, so loop the bed with a 0.4 s fade-in and a 1.5 s fade-out under the end card (sound.md section 3; film.md "On music").
+3. **Cut to the music.** Add it as an `<audio>` with `data-timeline-role="music"`, run `npx hyperframes beats --json`, and land the payoff and the end card on strong beats. Trust the beats only on rhythmic stretches (`bpmConfidence`); on calm music cut on phrase and energy changes from `npx hyperframes audio <track> --only sections,onsets,moments --json`. A move that lands on a hit starts 40-190 ms early, and the hit itself is a 0 ms set, never eased (film.md "On music").
+4. **Effects only where something visible happens** (sound.md section 4): a click on a real cursor click, a whoosh on a scene cut or a big fast card, a soft key tick on text typing in, a pop on a badge, chip or number landing, and one riser into impact for the payoff. Get each with `npx hyperframes media-use resolve --type sfx --intent "<sound>" --project <dir>` (free from Openverse and the bundled library, no account). Rotate two or three takes of a repeated sound. No synthesized tones, chimes or dings.
+5. **Sync and mix.** Line up each effect's first strong transient (`npx hyperframes audio <file> --json`, `onsets.events` with strength 0.5 or more) one frame after its picture; a riser lines up its peak instead. Hits sit 3-6 dB over the bed, and a bed with its energy under 150 Hz plays as nothing on a phone. Put every effect on one lane. Bring the bed to the target with `npx hyperframes normalize-audio --target <music-id> --write` (default -16 LUFS; `--reference <id>` matches one clip to another), keep each file's true peak at -1 dBTP or lower and the mix near -16 to -14 LUFS (sound.md section 5); fades, ducking and a final limiter are in `/media-use` references/mixing.md.
+
+## 7. Build
 
 Build strictly to the `/hyperframes` Contract, "Keep it editable" and Work loop. Route by its "What to read" table:
 
@@ -88,11 +102,11 @@ Build strictly to the `/hyperframes` Contract, "Keep it editable" and Work loop.
 - **Reference video to match the style of**: references/look.md "From a reference". Take its grammar, never its content; compare with `npx hyperframes snapshot --at <t,...> --against <ref.mp4>`.
 - **Remake of the reference video itself**: `/reverse-any-video` (HyperFrames Pro; only videos the user has the right to use).
 - **One of the five named proven styles**: `/style-sampling` (HyperFrames Pro).
-- **Music, sound effects, logo or any media**: `/media-use`. Before hand-writing a named effect, transition or card, search `/hyperframes-registry`.
+- **Music, sound effects, logo or any media**: `/media-use`, with the sound plan from step 6. Before hand-writing a named effect, transition or card, search `/hyperframes-registry`.
 - **Motion polish**: references/motion.md (timing, eases, springs, stagger) and references/runtimes.md (GSAP inside HyperFrames). For any GSAP API detail, read the full GSAP reference that ships with the CLI: `npx hyperframes docs gsap`.
 - **Formats**: build the first requested format first, with `data-width`/`data-height` on the root and every scene host set to it. For each other format, copy the finished project to a sibling folder, set the new size and re-lay out every scene for that frame. Never squeeze, crop or letterbox one format into another (references/types/vertical.md).
 
-## 7. Check, preview, render
+## 8. Check, preview, render
 
 In each format's project folder:
 
@@ -106,18 +120,18 @@ npx hyperframes render --quality delivery -o renders/<slug>-<W>x<H>.mp4
 
 Use `--quality draft` while iterating. Render the delivery file only after the user approves the preview, or in no-stops mode. Then confirm the file is non-empty and that `ffprobe` reports the root `data-duration`, `data-width` and `data-height`.
 
-## 8. Self-review before you say done (at most 2 fix rounds)
+## 9. Self-review before you say done (at most 2 fix rounds)
 
 Watch each rendered MP4 as a first-time viewer on a phone.
 
 - Always make contact sheets and read every one. If you can also take the MP4 itself as input, watch and listen to it too:
   `ffmpeg -i renders/<file>.mp4 -vf "fps=2,scale=480:-2,tile=5x4" review/contact-%02d.png`
 - Around every cut and hero move: `npx hyperframes snapshot --range START,END --frames 8`.
-- Sound: `npx hyperframes audio renders/<file>.mp4 --json`. Sound is present, hits land on the picture, the mix sits near -16 to -14 LUFS with true peak at or below -1 dBTP. If you did not hear it, say it was measured, not heard.
+- Sound: `npx hyperframes audio renders/<file>.mp4 --json`. Music runs the whole film, enters on a strong bar and ends on a bar under the end card; every effect has a cause on screen and lands on it; no take repeats on every cut; the mix sits near -16 to -14 LUFS with true peak at or below -1 dBTP. If you did not hear it, say it was measured, not heard.
 
 Fix in this order: text cut off or outside the safe box; copy unreadable at phone size or on screen shorter than its read time; timing jumps at cuts or things that pop on with no move; a logo that is not the site's file, or is distorted, recolored or docked in a corner; silence, clipping or sound off the picture; any claim `BRIEF.md` does not support. Write each note as `t=4.2s · where · problem -> change` (references/review.md section 3), fix, re-render, look again. After two rounds, stop and list what is left in `REVIEW.md`.
 
-## 9. Export for X and report
+## 10. Export for X and report
 
 Each size comes from its own render, so this step only re-encodes and never scales:
 

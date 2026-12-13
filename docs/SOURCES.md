@@ -41,6 +41,16 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 | 6 | `data-width` / `data-height` on root and scene hosts | `skills/hyperframes/references/format.md` L13-30, L67 |
 | 6 | Recompose per aspect, never squeeze | `skills/hyperframes/references/types/vertical.md` L3 |
 | 6 | GSAP inside HyperFrames: paused timeline, registered last, time-based only | `skills/hyperframes/SKILL.md` L24-25; `skills/hyperframes/references/runtimes.md` L3, L7 |
+| 0 | `auth status`; sign-in is free and opens the music catalog | `skills/media-use/SKILL.md` L34; `skills/media-use/references/heygen.md` L7 |
+| 4 | Each storyline says its sound in one line | `skills/hyperframes/references/story.md` L23; `skills/hyperframes/references/sound.md` L9 |
+| 6 | Sound default: music bed + effects on visible actions for a launch film | `skills/hyperframes/references/sound.md` L5-10 |
+| 6 | Music is the clock; payoff and mark on strong beats; `beats` | `skills/hyperframes/references/sound.md` L12-17; `skills/hyperframes-cli/references/beats.md` L5-15 |
+| 6 | Own track first; catalog by feel and tempo; strongest bar; no music written in code; silent with no source | `skills/hyperframes/references/sound.md` L18-22 |
+| 6 | `media-use resolve --type bgm|sfx --intent ... [--candidates]`; sfx chain HeyGen, Openverse, bundled | `skills/media-use/references/resolve.md` L15-16, L35-40, L90 |
+| 6 | Library loops, 0.4 s fade-in, 1.5 s fade-out; `bpmConfidence`; `audio --only sections,onsets,moments`; hits 40-190 ms early, 0 ms set | `skills/hyperframes/references/film.md` L30-35 |
+| 6 | Effects table (click, whoosh, key tick, pop, riser); transient sync one frame late; 3-6 dB over bed; under 150 Hz; one lane; rotate takes; no synth tones | `skills/hyperframes/references/sound.md` L24-40 |
+| 6 | Levels: true peak -1 dBTP, -16 to -14 LUFS; `normalize-audio --target <id> --write` | `skills/hyperframes/references/sound.md` L44; `skills/media-use/references/local.md` L23; CLI `normalize-audio --help` (0.10.41) |
+| 6 | Fades, ducking, limiter, fx chains | `skills/media-use/references/mixing.md` L1-72 |
 | 7 | `lint` | `skills/hyperframes-cli/SKILL.md` L36; `skills/hyperframes-cli/references/lint-validate-inspect.md` L3 |
 | 7 | `check --json` | `skills/hyperframes-cli/SKILL.md` L37; `skills/hyperframes-cli/references/lint-validate-inspect.md` L33 |
 | 7 | `snapshot --review` | `skills/hyperframes/references/review.md` L8; `skills/hyperframes-cli/references/lint-validate-inspect.md` L127, L136 |

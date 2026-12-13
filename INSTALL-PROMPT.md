@@ -14,7 +14,9 @@ Set up Astra Launch Video on this computer so I can turn any website link into a
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
    - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
 
-5. Finish:
+5. Music: run `npx hyperframes auth status`. If I'm not signed in, tell me that signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), and sign me in the way it says if I agree. Without it, videos come out without music unless I send my own track. Sound effects need no account.
+
+6. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
    - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it for my next message.

@@ -19,8 +19,9 @@ HyperFrames is the engine, but on its own it is hard to set up for a first video
 1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors and fonts. A blocked or failed capture stops the run. Nothing is made up to fill the gap.
 2. **Brief and pitch.** Codex writes a short brief using only the site's own words, then pitches three storylines. You pick one.
 3. **Storyboard.** Codex writes a scene list and shows you one finished still frame. You approve it or ask for changes.
-4. **Build and render.** Codex builds the HyperFrames project, animates it with GSAP, lints and checks it, opens a live preview, and renders the MP4 locally.
-5. **Review and export.** Codex reviews the render frame by frame and measures the sound, fixes what it finds (two rounds at most), and exports MP4 files ready for X.
+4. **Sound.** Codex picks a music track by feel and tempo, cuts the scenes to its beats, and adds a few sound effects only where something visible happens (clicks, whooshes, pops, one riser into the payoff), then mixes to social loudness. These are HeyGen's own sound rules from HyperFrames.
+5. **Build and render.** Codex builds the HyperFrames project, animates it with GSAP, lints and checks it, opens a live preview, and renders the MP4 locally.
+6. **Review and export.** Codex reviews the render frame by frame and measures the sound, fixes what it finds (two rounds at most), and exports MP4 files ready for X.
 
 Say "just make it" to skip the two stops (steps 2 and 3) and get the video with default choices.
 
@@ -47,7 +48,9 @@ Set up Astra Launch Video on this computer so I can turn any website link into a
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
    - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
 
-5. Finish:
+5. Music: run `npx hyperframes auth status`. If I'm not signed in, tell me that signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), and sign me in the way it says if I agree. Without it, videos come out without music unless I send my own track. Sound effects need no account.
+
+6. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
    - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it for my next message.
@@ -88,6 +91,7 @@ Codex asks its questions in one message (link, optional reference video, length,
 - FFmpeg and FFprobe.
 - git.
 - Chrome for rendering. HyperFrames finds it or downloads its own (`npx hyperframes browser ensure`).
+- A free HyperFrames sign-in for music (HeyGen's catalog of 10,000+ tracks), or your own track. The install prompt offers it.
 - An internet connection for installs and captures.
 
 `npx hyperframes doctor` checks Node, FFmpeg, Chrome, memory and disk, and says what to fix.
@@ -109,6 +113,7 @@ The export step re-encodes each render to H.264 (high profile, yuv420p, square p
 
 - Sites behind a login or bot protection stop the capture. HyperFrames writes `BLOCKED.md` and the run stops. Try another public page of the same site.
 - HeyGen says a launch video takes the agent about 10 to 15 minutes to build. Each render then takes from about half a minute to several minutes, depending on your computer, length and quality.
+- Music needs the free HyperFrames sign-in or your own track. Without either, HeyGen's rules deliver the video silent and say how to add music. Sound effects come from Openverse and a bundled library with no account.
 - AI captions for captured images are optional and need a `GEMINI_API_KEY`. Without a key, capture still works and describes images from alt text, headings and file names.
 - Matching a reference video's style uses the standard HyperFrames workflow. Remaking the reference itself (`/reverse-any-video`) and the five named styles (`/style-sampling`) are paid HyperFrames Pro features on your own HeyGen plan. Use only videos you have the right to use.
 - The video only states what the site states. No invented features, numbers or customers.
