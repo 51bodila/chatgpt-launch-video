@@ -2,7 +2,7 @@
 
 Paste any website link into Codex. Get a launch video.
 
-One Codex skill that runs HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) in a fixed order: capture the site, pitch, storyboard, build, render, review, export for X. It adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
+One Codex skill that makes launch videos the way OpenAI described making its GPT-6.3 Astra launch film: ideas first, a motion library built from reference videos, Persistent mode with a time budget and subagents, and a model that watches and listens to its own render. It runs on HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) and adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
 
 Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
 
@@ -13,15 +13,16 @@ HyperFrames is the engine, but on its own it is hard to set up for a first video
 - It needs Node 22.19+, FFmpeg on your PATH and a headless Chrome. The install prompt below checks all three and gives the fix for your OS.
 - The skills install separately, and the copy in the Codex plugin list is an older release. The prompt installs the current ones with HeyGen's own command.
 - `hyperframes capture <url>` only collects the material (screenshots, copy, logos, colors, fonts). It does not make the video. The launch-video skill is the step-by-step runbook from that capture to a finished, checked MP4.
+- OpenAI's write-up on the Astra launch film shows what makes these videos good, and none of it ships with HyperFrames: a motion library made from reference videos, many ideas before one is built, Persistent mode with a time budget and subagents, and a model that watches and listens to its own render. The skill turns that method into steps anyone can run.
 
 ## How it works
 
 1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors and fonts. A blocked or failed capture stops the run. Nothing is made up to fill the gap.
-2. **Brief and pitch.** Codex writes a short brief using only the site's own words, then pitches three storylines. You pick one.
-3. **Storyboard.** Codex writes a scene list and shows you one finished still frame. You approve it or ask for changes.
+2. **Brief and ideas.** Codex writes a short brief using only the site's own words, then gives ten one-line ideas and writes its top three as storylines. You pick one or comment on any of them.
+3. **Storyboard.** Codex writes a scene list where every cut links one scene into the next, and shows you one finished still frame. You approve it or ask for changes.
 4. **Sound.** Codex picks a music track by feel and tempo, cuts the scenes to its beats, and adds a few sound effects only where something visible happens (clicks, whooshes, pops, one riser into the payoff), then mixes to social loudness. These are HeyGen's own sound rules from HyperFrames.
-5. **Build and render.** Codex builds the HyperFrames project, animates it with GSAP, lints and checks it, opens a live preview, and renders the MP4 locally.
-6. **Review and export.** Codex reviews the render frame by frame and measures the sound, fixes what it finds (two rounds at most), and exports MP4 files ready for X.
+5. **Build and render.** Codex builds each beat from your motion library when a move fits, then from the HyperFrames registry, and splits the scenes across subagents. It lints and checks the project, opens a live preview, and renders the MP4 locally.
+6. **Review and export.** GPT-6.3 Astra watches and listens to its own render and catches stutter, pacing and sound problems, fixes them (two rounds at most), and exports MP4 files ready for X.
 
 Say "just make it" to skip the two stops (steps 2 and 3) and get the video with default choices.
 
@@ -82,7 +83,29 @@ $launch-video same site, in the style of this video: ~/Downloads/reference.mp4
 $launch-video 15 s teaser for https://example.com, 1080x1920 only, just make it
 ```
 
+```text
+$launch-video 30 s launch video for https://example.com. You can use subagents to divide and conquer. In total for all things you have 45 min.
+```
+
 Codex asks its questions in one message (link, optional reference video, length, formats, a line that must appear), then follows the steps above. At the end you get the path of each exported MP4, the project folders and the preview URL.
+
+## Teach it your style (motion library)
+
+Give it one to three videos you like, made by you or ones you have the right to use:
+
+```text
+$launch-video build my motion library from ~/Videos/launch-1.mp4 ~/Videos/launch-2.mp4
+```
+
+Codex breaks each video into reusable HyperFrames scenes (a cursor click with a zoom, a panel rising, typing, a number roll, a transition), checks each one against the original side by side, and saves them in `~/astra-motion-library/`. Every launch video after that is built from your library. Only the motion is rebuilt: never the footage, text, logos or music.
+
+This is how OpenAI made the motion library for its Astra launch film: "it's a lot easier to show Codex how we've animated a cursor in the past than to describe how I want a cursor to move."
+
+## Best results with GPT-6.3 Astra
+
+- Pick GPT-6.3 Astra and turn on Persistent mode in the Codex model picker. In OpenAI's words, it helps the model "work on harder tasks over longer time horizons" and is "time aware".
+- Give it a time budget and let it split the work, in the words OpenAI's director used: `You can use subagents to divide and conquer. In total for all things you have 45 min.`
+- Steer while it works: add a note mid-run, such as `at 0:07 the logo lands too early`. OpenAI calls Persistent mode "great at steering along the way".
 
 ## Requirements
 
@@ -136,7 +159,7 @@ HyperFrames skills ask once before sending a usage note to HeyGen. Say no to ski
 | [GSAP](https://gsap.com) (animation library, comes with HyperFrames) | GreenSock | GreenSock's own license |
 | This repo (launch-video skill, install prompt, docs) | 51bodila | MIT, see [LICENSE](LICENSE) |
 
-This repo does not copy HyperFrames or GSAP files; the install prompt fetches them from their own sources. HeyGen and HyperFrames are HeyGen's names and marks. This project is not made or endorsed by HeyGen or GreenSock.
+The method comes from OpenAI's write-up "What it's like to direct a launch video with GPT-6.3 Astra" (December 2026); short quotes are credited where they appear. This repo does not copy HyperFrames or GSAP files; the install prompt fetches them from their own sources. HeyGen and HyperFrames are HeyGen's names and marks. This project is not made or endorsed by HeyGen, GreenSock or OpenAI.
 
 Every command the skill uses, with its upstream file and line: [docs/SOURCES.md](docs/SOURCES.md). Install evidence: [docs/INSTALL-NOTES.md](docs/INSTALL-NOTES.md).
 

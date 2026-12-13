@@ -28,3 +28,4 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 - The GSAP library that HyperFrames uses ships under GreenSock's own license.
 - Pro features (`/reverse-any-video`, `/style-sampling`) and paid HeyGen media run on the user's own plan. Never run `billing` commands for the user.
 - Use a reference video only if the user has the right to; take its grammar, never its content.
+- The motion library (`~/astra-motion-library/`) holds only motion rebuilt as HyperFrames items: never footage, text, logos, faces or music from a reference video.

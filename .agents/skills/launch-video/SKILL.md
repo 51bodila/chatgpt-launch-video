@@ -14,6 +14,16 @@ This skill owns the order of steps and the stops. How to write, check and render
 - Describe motion, not just looks: every shot in `SPEC.md` and `STORYBOARD.md` says what moves, from where to where, how long, on which ease.
 - Check motion between frames, not only at key frames (step 9).
 - Sound: every launch video gets a music bed and a few exact sound effects, by `/hyperframes` references/sound.md (step 6). Silence only if the user asks for it.
+- Connections: every cut is a link, where something in one scene becomes something in the next. In OpenAI's GPT-6.3 Astra launch film, the dot that shows Codex working became the decimal point in "6.3". Plan the link for each cut in `STORYBOARD.md`.
+
+## Working mode
+
+This is how OpenAI's director made the Astra launch film in one Codex thread ("What it's like to direct a launch video with GPT-6.3 Astra", OpenAI, December 2026).
+
+- **Best run:** GPT-6.3 Astra in Persistent mode, which the user picks in the Codex model picker. It is time aware and keeps going across long renders. Steering that arrives mid-run gets folded in without a restart; a question like "how much longer?" gets an answer while the work goes on.
+- **Time budget:** plan the whole job to the user's budget (step 1, default 45 min) and say at each stop how much is left.
+- **Subagents:** split the build the way the director asked for it: "You can use subagents to divide and conquer. In total for all things you have <budget>." Give each subagent one scene, one format or one library item, in its own folder, and never two subagents on one file. Pass each one the launcher convention and these rules (`/hyperframes` references/plugin-installation.md). The lead keeps the storyboard, the music, the assembly and the final review.
+- **Motion library:** read `~/astra-motion-library/LIBRARY.md` if it exists, and build from it (references/motion-library.md).
 
 ## 0. Setup
 
@@ -21,18 +31,19 @@ This skill owns the order of steps and the stops. How to write, check and render
 - Every `npx hyperframes <command>` below means the launcher form from `/hyperframes`: `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command>`, run inside the project folder. Codex has no TTY, so pin the release with `--cli-version <exact-version>` as `/hyperframes-cli` references/unattended.md says. Never run a project's own scripts instead.
 - Run `npx hyperframes doctor --json` and gate on `.ok`. If FFmpeg or FFprobe is not ok, give the user its hint now. If Chrome is missing or will not start, run `npx hyperframes browser ensure` (or set `HYPERFRAMES_BROWSER_PATH` to an installed Chrome).
 - Run `npx hyperframes auth status`. If not signed in, add one line to step 1's message: signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), or they can send their own track (`/media-use` "Sign in"). Sound effects need no account.
-- Work in `launch-video/<site-slug>/`. Write nothing outside it.
+- Work in `launch-video/<site-slug>/`. Write nothing outside it, except the motion library in `~/astra-motion-library/` (references/motion-library.md).
 
 ## 1. Ask once
 
 Send one message with every question, then ask nothing more except at the two stops (steps 4 and 5):
 
 1. The website URL, if not given.
-2. A reference video to match the style of (optional).
+2. One to three reference videos to match the style of (optional). Their moves also go into the motion library (references/motion-library.md).
 3. Length (default 20 s).
 4. Formats (default 1080x1350 for the X feed, plus 1920x1080).
 5. A line that must be said or shown (optional).
 6. Their own music track (optional; otherwise music comes from the catalog).
+7. A time budget for the whole job (default 45 min). For long jobs, say that Persistent mode in the Codex model picker helps.
 
 Put the usage-note sentence that `/hyperframes` requires in the same message. If the user said "no questions", "no stops" or "just make it", use the defaults, skip both stops and run to the end.
 
@@ -65,19 +76,19 @@ Look at the screenshots first (`screenshots/full-page.png`, `scroll-*.png`). The
 - **Logo**: the file path. A `logo-*.svg` name is a guess: open it and confirm it is the mark. If none is usable, run `npx hyperframes media-use resolve --type logo --intent "<brand> logo" --project <dir>`. Never redraw a logo.
 - **Proof screens**: each usable screenshot and what it shows.
 
-## 4. Pitch three concepts (stop 1)
+## 4. Pitch ideas, then three storylines (stop 1)
 
-Read `/hyperframes` references/types/launch.md and references/story.md section 2. Write three storylines that are three different films (different device and form) and save them in full to `STORYLINES.md`. In chat, give each in three lines:
+Read `/hyperframes` references/types/launch.md and references/story.md section 2. First write ten ideas, one line each, fast and different from each other. OpenAI's director got 14 ideas in 18 minutes from Astra, commented on four, then asked for the video. Mark your top three and write those as three storylines that are three different films (different device and form), saved in full to `STORYLINES.md`. In chat, give the ten one-liners, then the top three in three lines each:
 
 - Line 1: name, device and form, and exactly what the first two seconds show.
 - Line 2: the beats, `hook -> ... -> end card`.
 - Line 3: its sound: the feel and tempo of the music, the one moment the music changes, which actions get effects (references/story.md section 2, references/sound.md section 1).
 
-Put your recommendation first with a one-clause reason, then one assumption line: length range, formats, music or voice, and any paid item with its free option. Stop until the user picks. In no-stops mode, build your recommendation and name the other two in one line each in the final report.
+Put your recommendation first with a one-clause reason, then one assumption line: length range, formats, music or voice, and any paid item with its free option. Stop until the user picks one or comments on any of the ideas; their comments steer the build. In no-stops mode, build your recommendation and name the other two in one line each in the final report.
 
 ## 5. Storyboard and one still (stop 2)
 
-1. Write `SPEC.md` (references/spec.md) and `STORYBOARD.md` (references/storyboard-format.md): one frame section per scene with start and end time, what moves, the words on screen, and the sound. Scenes tile the whole length with no gaps.
+1. Write `SPEC.md` (references/spec.md) and `STORYBOARD.md` (references/storyboard-format.md): one frame section per scene with start and end time, what moves, the words on screen, the sound, the link into the next scene, and the motion library item it uses, if any. Scenes tile the whole length with no gaps.
 2. Pose the hero frame (the payoff, or the hook if it is stronger) in `index.html` with real words, fonts, colors and logo, as references/storyboard.md steps 1-2 describe, then:
    `npx hyperframes snapshot --at <seconds> --no-end -o boards/stills`
 3. Look at the still yourself and fix it until it holds. Show the user the scene list and the still, then stop for approval. In no-stops mode, go on.
@@ -89,7 +100,7 @@ If the user asks to see every frame, make the full board from references/storybo
 Follow `/hyperframes` references/sound.md and `/media-use`. The music is the clock, so pick it before you time the build.
 
 1. **Source.** The user's own track comes first. Otherwise use the HeyGen catalog (needs the free sign-in from step 0). With no source at all, deliver silent and say in one line how to add music. Never write music in code (sound.md section 3).
-2. **Pick by feel and tempo, not subject:** `npx hyperframes media-use resolve --type bgm --intent "<feel and tempo, e.g. confident minimal pulse building to a bright drop, 120 bpm>" --candidates --project <dir>`. Read a few, keep one. Enter at its strongest bar, never a quiet intro; library tracks are 15-30 s loops, so loop the bed with a 0.4 s fade-in and a 1.5 s fade-out under the end card (sound.md section 3; film.md "On music").
+2. **Pick by feel and tempo, not subject:** `npx hyperframes media-use resolve --type bgm --intent "<feel and tempo, e.g. confident minimal pulse building to a bright drop, 120 bpm>" --candidates --project <dir>`. Shortlist three to five and listen to each (GPT-6.3 Astra hears audio natively). For the top two, render a draft with the track (`npx hyperframes render --quality draft`) and watch each against the cut. Keep the one that fits the pacing and leaves room for the effects: the director had Astra pick the Astra film's music this way, matching the pacing, the sound effects and the BPM. Enter at its strongest bar, never a quiet intro; library tracks are 15-30 s loops, so loop the bed with a 0.4 s fade-in and a 1.5 s fade-out under the end card (sound.md section 3; film.md "On music").
 3. **Cut to the music.** Add it as an `<audio>` with `data-timeline-role="music"`, run `npx hyperframes beats --json`, and land the payoff and the end card on strong beats. Trust the beats only on rhythmic stretches (`bpmConfidence`); on calm music cut on phrase and energy changes from `npx hyperframes audio <track> --only sections,onsets,moments --json`. A move that lands on a hit starts 40-190 ms early, and the hit itself is a 0 ms set, never eased (film.md "On music").
 4. **Effects only where something visible happens** (sound.md section 4): a click on a real cursor click, a whoosh on a scene cut or a big fast card, a soft key tick on text typing in, a pop on a badge, chip or number landing, and one riser into impact for the payoff. Get each with `npx hyperframes media-use resolve --type sfx --intent "<sound>" --project <dir>` (free from Openverse and the bundled library, no account). Rotate two or three takes of a repeated sound. No synthesized tones, chimes or dings.
 5. **Sync and mix.** Line up each effect's first strong transient (`npx hyperframes audio <file> --json`, `onsets.events` with strength 0.5 or more) one frame after its picture; a riser lines up its peak instead. Hits sit 3-6 dB over the bed, and a bed with its energy under 150 Hz plays as nothing on a phone. Put every effect on one lane. Bring the bed to the target with `npx hyperframes normalize-audio --target <music-id> --write` (default -16 LUFS; `--reference <id>` matches one clip to another), keep each file's true peak at -1 dBTP or lower and the mix near -16 to -14 LUFS (sound.md section 5); fades, ducking and a final limiter are in `/media-use` references/mixing.md.
@@ -98,8 +109,9 @@ Follow `/hyperframes` references/sound.md and `/media-use`. The music is the clo
 
 Build strictly to the `/hyperframes` Contract, "Keep it editable" and Work loop. Route by its "What to read" table:
 
+- **Motion library first**: for each beat, use a fitting item from `~/astra-motion-library/`, then a registry item, then hand-build (references/motion-library.md "Use it"). Split scenes across subagents as Working mode says.
 - **Default**: references/types/launch.md, references/film.md "From a website", references/look.md "From a brand", references/motion.md. Show the product through its captured screenshots; rebuild in HTML only the part that moves.
-- **Reference video to match the style of**: references/look.md "From a reference". Take its grammar, never its content; compare with `npx hyperframes snapshot --at <t,...> --against <ref.mp4>`.
+- **Reference video to match the style of**: break it into motion library items first (references/motion-library.md "Build it"), then build from them. references/look.md "From a reference": take its grammar, never its content; compare with `npx hyperframes snapshot --at <t,...> --against <ref.mp4>`.
 - **Remake of the reference video itself**: `/reverse-any-video` (HyperFrames Pro; only videos the user has the right to use).
 - **One of the five named proven styles**: `/style-sampling` (HyperFrames Pro).
 - **Music, sound effects, logo or any media**: `/media-use`, with the sound plan from step 6. Before hand-writing a named effect, transition or card, search `/hyperframes-registry`.
@@ -124,12 +136,13 @@ Use `--quality draft` while iterating. Render the delivery file only after the u
 
 Watch each rendered MP4 as a first-time viewer on a phone.
 
-- Always make contact sheets and read every one. If you can also take the MP4 itself as input, watch and listen to it too:
+- GPT-6.3 Astra understands video and audio natively: watch and listen to each rendered MP4 itself, start to end. Every frame can look right while the whole still feels off, so judge pacing, jumps and sound as a viewer. Also make contact sheets and read every one (other models rely on these alone):
   `ffmpeg -i renders/<file>.mp4 -vf "fps=2,scale=480:-2,tile=5x4" review/contact-%02d.png`
 - Around every cut and hero move: `npx hyperframes snapshot --range START,END --frames 8`.
+- Frame-rate stutter: in OpenAI's film, Astra caught hands moving at 24 fps inside a 60 fps video. On every fast move, step through each frame (`npx hyperframes snapshot --range START,END --frames <fps x seconds>`) and look for repeated frames. The usual causes are a clip at a lower frame rate than the render, or stepped animation: match the frame rates or retime the move.
 - Sound: `npx hyperframes audio renders/<file>.mp4 --json`. Music runs the whole film, enters on a strong bar and ends on a bar under the end card; every effect has a cause on screen and lands on it; no take repeats on every cut; the mix sits near -16 to -14 LUFS with true peak at or below -1 dBTP. If you did not hear it, say it was measured, not heard.
 
-Fix in this order: text cut off or outside the safe box; copy unreadable at phone size or on screen shorter than its read time; timing jumps at cuts or things that pop on with no move; a logo that is not the site's file, or is distorted, recolored or docked in a corner; silence, clipping or sound off the picture; any claim `BRIEF.md` does not support. Write each note as `t=4.2s · where · problem -> change` (references/review.md section 3), fix, re-render, look again. After two rounds, stop and list what is left in `REVIEW.md`.
+Fix in this order: text cut off or outside the safe box; copy unreadable at phone size or on screen shorter than its read time; timing jumps at cuts, stutter, or things that pop on with no move; a logo that is not the site's file, or is distorted, recolored or docked in a corner; silence, clipping or sound off the picture; any claim `BRIEF.md` does not support. Write each note as `t=4.2s · where · problem -> change` (references/review.md section 3), fix, re-render, look again. After two rounds, stop and list what is left in `REVIEW.md`.
 
 ## 10. Export for X and report
 
@@ -145,7 +158,8 @@ Report to the user:
 
 - the path of each exported MP4, the project folders and the preview URL;
 - one line per scene: `0.0-3.0 s · what the viewer sees`;
-- the storylines you did not build, one line each, and the short form of `REVIEW.md` (what was measured, what was only looked at, what is left).
+- the storylines you did not build, one line each, and the short form of `REVIEW.md` (what was measured, what was only looked at, what is left);
+- new reusable moves you can add to the motion library, and, if the library was empty, one line that one to three reference videos teach it their style.
 
 Leave the preview running while the user is still editing; otherwise stop it with `npx hyperframes preview --stop`.
 
@@ -157,4 +171,4 @@ Leave the preview running while the user is still editing; otherwise stop it wit
 
 ## Sources
 
-Upstream: HeyGen HyperFrames (Apache-2.0) `skills/hyperframes`, `skills/hyperframes-cli`, `skills/media-use`, `skills/reverse-any-video`, `skills/style-sampling`. The videos animate with GSAP by GreenSock, which HyperFrames brings with it. Exact files, lines and commits: `docs/SOURCES.md`. FFmpeg and FFprobe flags are standard FFmpeg options, not HyperFrames commands.
+Upstream: HeyGen HyperFrames (Apache-2.0) `skills/hyperframes`, `skills/hyperframes-cli`, `skills/media-use`, `skills/reverse-any-video`, `skills/style-sampling`. The videos animate with GSAP by GreenSock, which HyperFrames brings with it. Method: OpenAI, "What it's like to direct a launch video with GPT-6.3 Astra" (December 2026). Exact files, lines and commits: `docs/SOURCES.md`. FFmpeg and FFprobe flags are standard FFmpeg options, not HyperFrames commands.

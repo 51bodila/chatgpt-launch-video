@@ -62,6 +62,33 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 | 8 | Review notes format, P0 first, second pass only for open P0s, `REVIEW.md` | `skills/hyperframes/references/review.md` L32-49 |
 | 9 | HyperFrames MP4 render already writes `+faststart` and 4:2:0 by default | `packages/engine/src/services/chunkEncoder.ts` L925-927; `skills/hyperframes-cli/references/preview-render.md` L134 |
 
+## Method from OpenAI's write-up
+
+Source: OpenAI, "What it's like to direct a launch video with GPT-6.3 Astra" (December 2026), as pasted by the repo owner on 2026-12-13. Quotes below are verbatim.
+
+| Skill part | What the write-up says |
+| --- | --- |
+| Working mode: Persistent mode | "The entire work happened using "Persistent" mode." Persistent mode "helps the model work on harder tasks over longer time horizons. It's also time aware and great at steering along the way." |
+| Working mode: time budget and subagents | "You can use subagents to divide and conquer. In total for all things you have 6.5h" |
+| Step 4: many ideas first | "Astra came back with 14 ideas in 18 minutes." The director "left comments on four ideas and asked Codex to go make the video." |
+| Motion library | "a handful of HyperFrames components [...] created by giving the model references to existing motion videos that we created asking it to break them down into individual scene components. Turns out it's a lot easier to show Codex how we've animated a cursor in the past than to describe how I want a cursor to move." |
+| Rules: connections between scenes | "the little dot that shows you Codex is working became the decimal point in GPT-6.3." "Astra kept coming up with connections like that on its own." |
+| Step 9: watch the render | "Every individual frame of an animation can look great, and the whole thing can still feel off. When Astra watched the piano demo, it caught and fixed a stutter. The hands were moving at 24 frames per second in a 60 fps video." |
+| Step 6: music by ear | Astra "used audio and video understanding to evaluate which ones would fit well to the pacing of the video, match the sound effects and even BPM match and tweak the transition". |
+| Native audio and video | @OpenAIDevs on X: GPT-6.3 Astra "natively understands audio and video." |
+
+## Motion library (references/motion-library.md)
+
+| Step | Command or rule | Upstream source |
+| --- | --- | --- |
+| Rights; grammar not content | Reference videos give grammar, never content; `snapshot --at <t,...> --against <ref.mp4>` | `skills/hyperframes/references/look.md` L23 |
+| Registry search and install | `catalog --query "<move>" --json`; `add <name> --json`; start from an item before hand-building | `skills/hyperframes-registry/SKILL.md` "Find and install" |
+| Item format | Block (own timeline, fixed size) vs component (snippet, no fixed size); templates | `skills/hyperframes-registry/references/contributing.md` L18-19, L57; `references/templates.md` |
+| Placeholder content | Monochrome placeholders | `skills/hyperframes-registry/references/placeholder-material.md` L5 |
+| Own timeline | A block registers a paused timeline (X1); final checklist | `skills/hyperframes-registry/references/component-quality-bar.md` "X1", "Checklist" |
+| Wiring into a project | Blocks in `compositions/`, components in `compositions/components/` | `skills/hyperframes-registry/references/wiring-blocks.md`, `wiring-components.md`, `install-locations.md` |
+| Frame check | `snapshot --range START,END --frames N` | `skills/hyperframes-cli/references/lint-validate-inspect.md` L125, L134 |
+
 ## Motion rules (SKILL.md "Rules for every run" and AGENTS.md)
 
 | Rule | Upstream source |
