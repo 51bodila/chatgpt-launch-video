@@ -6,7 +6,7 @@ The library lives in `~/astra-motion-library/`, shared by every project: one fol
 
 ## Build it from reference videos
 
-Run this only when the user asks for a library ("build my motion library from these videos"). A reference video given for one film is read in step 1 of the skill instead, and that film rebuilds only the moves it needs.
+Run this only when the user asks for a library ("build my motion library from these videos"). A film the user gives for one video is read in step 3 of the skill instead (`examples.md` shows how), and that video rebuilds only the moves it needs.
 
 1. **Rights first.** Use only videos the user made or has the right to use. Take each video's motion grammar, never its content: no footage, logos, text, faces or music go into the library (`/hyperframes` references/look.md "From a reference").
 2. **Start sparse.** Make a contact sheet, `ffmpeg -i <ref.mp4> -vf "fps=2,scale=480:-2,tile=6x5" lib-review/<ref>-%02d.png`, and read the sound timing with `npx hyperframes audio <ref.mp4> --json` (onsets, beats, sections). Then look closely only at the short ranges around each move you rebuild: watch them natively if your model understands video (GPT-6.3 Astra does), or make close strips around each move.
@@ -18,7 +18,7 @@ Run this only when the user asks for a library ("build my motion library from th
 
 ## Use it in a launch video
 
-- Read `~/astra-motion-library/LIBRARY.md` before the storyboard (step 5 of the skill), so beats can be planned around moves that already exist.
-- For each beat, use a library item when one fits: copy its HTML into the project's `compositions/` (block) or `compositions/components/` (component) and wire it as `/hyperframes-registry` references/wiring-blocks.md or references/wiring-components.md says. Set its variables to the site's copy, colors and fonts from `BRIEF.md`.
+- Read `~/astra-motion-library/LIBRARY.md` before you build (step 6 of the skill), so shots can be planned around moves that already exist.
+- For each shot, use a library item when one fits: copy its HTML into the project's `compositions/` (block) or `compositions/components/` (component) and wire it as `/hyperframes-registry` references/wiring-blocks.md or references/wiring-components.md says. Set its variables to the site's copy, colors and fonts from `BRIEF.md`.
 - No library item fits: search the registry. Neither fits: hand-build it. When a hand-built move turns out good and reusable, offer to add it to the library with steps 5 to 7.
 - An empty library is fine: the skill works without it. Tell the user once, at the end, that giving one to three reference videos teaches it their style.

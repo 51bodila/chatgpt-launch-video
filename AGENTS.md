@@ -1,6 +1,11 @@
 # AGENTS.md
 
-This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook that turns a website URL into a launch video by delegating to HeyGen HyperFrames (Apache-2.0). Asked to install this repo or to make a video with it: do the steps in `INSTALL-PROMPT.md`, then follow `.agents/skills/launch-video/SKILL.md`. These rules apply to every change and every run. The run-time rules are also inside the skill ("Rules for every run"), so they travel with the installed copy.
+This repo bundles a Codex setup for launch films: HeyGen's HyperFrames skills (capture a site, render HTML to MP4), motion skills from HeyGen and LottieFiles, and this repo's own skill, `.agents/skills/launch-video/`, a short director's brief for GPT-6.3 Astra. Asked to install this repo or to make a video with it: do the steps in `INSTALL-PROMPT.md`, then follow `.agents/skills/launch-video/SKILL.md`. The run-time rules live inside the skill, so they travel with the installed copy. The rules below apply to every change to this repo.
+
+## Freedom by design
+
+- The skill gives Astra a goal, a bar and tools, and keeps only truth, rights and the renderer's contract as rules. Do not add style rules or fixed steps to `SKILL.md`. Add taste to `references/examples.md`, tools to `references/toolbox.md` and checks to `references/finish.md`.
+- Examples are a bar, not a template. The skill must keep saying so: never copy a film's idea, motif, shots, copy, order or music.
 
 ## No invented tools
 
@@ -9,26 +14,18 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 
 ## Truth
 
-- Use the site's real copy, verbatim, and its real logo, colors and fonts from the capture. Never redraw a logo or stand in a colored square for it.
-- Never claim a feature, number, customer or comparison the site does not state. Never derive a number ("40 min to 2 min" is not "20x faster"). If the site does not say it, leave it out.
-- Show the product through its captured screens. Never invent UI; a screen you cannot get is a labelled placeholder.
+- Every claim in a film (a feature, number, customer or comparison) comes from the site, word for word. Never derive a number ("40 min to 2 min" is not "20x faster"). Creative copy around the claims is fine if it claims nothing new.
+- Use the site's real logo file; never redraw a logo or stand in a colored square for it. Show the product through its real screens; never invent UI. A screen you cannot get is a labelled placeholder.
 - Frame out what works against the product or the viewer on a captured screen (0 stars or forks, a tiny follower count, stale dates or names, private data) by cropping or moving the camera. Never raise a number.
 - A failed capture (`ok: false`, non-zero exit, `BLOCKED.md`) is a hard stop. Take nothing from its partial files.
-
-## Motion quality
-
-- Realistic physics and easing: things have weight. Arrivals land on a long ease-out, exits accelerate and run shorter than entrances, springs bounce position and size but never opacity or color, fast moves carry motion blur. Details: `/hyperframes` references/motion.md.
-- No flat 2D warping, morphing, liquify or wobble of a still image (screenshot, photo, generated image) to fake motion. Move real layers in space, push a camera with parallax, or rebuild the moving part in HTML. Container morphs between UI elements, as motion.md describes, are fine.
-- No idle breathing, floating or pulsing loops on titles or UI. Motion must cause or show something.
-- One continuous film: every cut is a link (the object carries on into the next scene, the camera moves through an element, or a fast whip pan with motion blur). Never cut or fade through an empty, white or black frame.
-- Describe motion, not just looks: in `SPEC.md`, `STORYBOARD.md` and any prompt, each shot says what moves, from where to where, for how long, on which ease, and what triggers it.
-- Check motion between frames, not only at key frames: `snapshot --range START,END --frames 8` around every hero move, and the seam strips from `snapshot --review` at every cut.
+- Claims in this repo's own docs follow the same rule: say what was measured or tested, and how.
 
 ## Licenses and rights
 
-- HyperFrames is Apache-2.0: if you copy any upstream file, keep its license text, mark your changes, and do not use HeyGen's names or marks to imply endorsement.
+- HyperFrames, including the motion skills installed from it by name, is Apache-2.0. LottieFiles' motion-design skill is MIT. This repo installs both from their own sources and copies none of their files. If you ever copy an upstream file, keep its license text, mark your changes, and do not use its authors' names or marks to imply endorsement.
 - The GSAP library that HyperFrames uses ships under GreenSock's own license.
 - Pro features (`/reverse-any-video`, `/style-sampling`) and paid HeyGen media run on the user's own plan. Never run `billing` commands for the user.
-- Use a reference video only if the user has the right to; take its grammar, never its content.
+- A reference film is used only if the user has the right to; take its grammar, never its content.
+- `references/examples.md` describes technique only. Never add frames, footage, music, logos or text from those films to this repo.
 - Fonts: the site's own fonts from the capture, a font file the user supplies, or a free font. A specimen image is not a font; never download a font from an unofficial source.
 - The motion library (`~/astra-motion-library/`) holds only motion rebuilt as HyperFrames items: never footage, text, logos, faces or music from a reference video.

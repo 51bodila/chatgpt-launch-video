@@ -1,10 +1,16 @@
 ![ASTRA. Premiere Motion Studio.](media/banner.png)
 
-[![Watch the 20 s launch video this repo made for itself](media/demo-poster.jpg)](media/chatgpt-launch-video-demo.mp4)
+[![Watch a 20 s launch video for this repo, made with the repo](media/studio-poster.jpg)](media/chatgpt-launch-video-studio.mp4)
 
-This 20 s launch video for the repo was made with the repo itself, by GPT-6.3 Astra in Codex with reasoning set to High, in 20 minutes. It is one continuous shot with no hard cuts, and its moves are timed to the beat of a 120 BPM track. Click the picture to watch it with sound.
+A 20 s launch video for this repo, made with the repo by GPT-6.3 Astra in Codex. Click the picture to watch it with sound. More in [Examples](#examples).
 
-One Codex skill that makes launch videos the way OpenAI described making its GPT-6.3 Astra launch film: ideas first, style taken from reference videos, scenes linked into one continuous film, a time budget, and a model that watches and listens to its own render. It runs on HeyGen [HyperFrames](https://github.com/heygen-com/hyperframes) and adds no tools of its own. The video is HTML and GSAP rendered to MP4 on your computer with Chrome and FFmpeg.
+Paste any website link into Codex and get a launch film directed by GPT-6.3 Astra. One install brings three parts:
+
+| Part | What it does | By |
+| --- | --- | --- |
+| HyperFrames core skills | Capture a website, then render HTML and GSAP to MP4 on your computer with Chrome and FFmpeg | [HeyGen](https://github.com/heygen-com/hyperframes), Apache-2.0 |
+| Motion skills | `motion-doctrine`, `cut-the-curve` and `seam-craft`: scenes that read as one camera move, velocity-matched cuts, clean seams. `motion-design`: timing, easing and choreography | HeyGen, Apache-2.0; [LottieFiles](https://github.com/LottieFiles/motion-design-skill), MIT |
+| launch-video, this repo | A short director's brief for Astra, which picks the idea, look, cuts and music; three strong films broken down shot by shot as the bar to beat; a toolbox; checks for truth, rights and the render | 51bodila, MIT |
 
 Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
 
@@ -21,25 +27,22 @@ Codex, or any agent given this link: do the steps in [INSTALL-PROMPT.md](INSTALL
 
 ## Why this repo
 
-HyperFrames is the engine, but on its own it is hard to set up for a first video:
-
-- It needs Node 22.19+, FFmpeg on your PATH and a headless Chrome. The install prompt below checks all three and gives the fix for your OS.
-- The skills install separately, and the copy in the Codex plugin list is an older release. The prompt installs the current core skills into your folder with the same call HeyGen's own installer makes.
-- `hyperframes capture <url>` only collects the material (screenshots, copy, logos, colors, fonts). It does not make the video. The launch-video skill is the step-by-step runbook from that capture to a finished, checked MP4.
-- OpenAI's write-up on the Astra launch film shows what makes these videos good, and none of it ships with HyperFrames: a motion library made from reference videos, many ideas before one is built, a time budget with optional Persistent mode and subagents, and a model that watches and listens to its own render. The skill turns that method into steps anyone can run.
+- **Freedom, not a checklist.** The skill gives Astra a goal, a bar and tools, and keeps only three rules: truth (every claim comes from the site), rights (no footage, music or logos taken from anyone) and the renderer's contract. The idea, structure, look, cuts and music are Astra's call.
+- **Examples to beat, never to copy.** Three strong launch films, broken down shot by shot, show what studio-made means: one idea carried by a motif, real material, designed cuts, picture locked to the music. Astra has to find its own idea; anything a viewer could trace back to an example counts as a defect.
+- **Motion skills HyperFrames leaves out.** HeyGen's own motion doctrine and cut techniques are marked internal, so HeyGen's installer skips them. The install prompt adds them by name, plus LottieFiles' motion-design.
+- **Setup handled.** HyperFrames needs Node 22.19+, FFmpeg and a headless Chrome. The install prompt checks all three, gives the fix for your OS and installs everything into your folder.
+- **The method from OpenAI's write-up** on the Astra launch film: many ideas before one is built, a time budget with optional Persistent mode and subagents, a motion library made from reference films, and a model that watches and listens to its own render.
 
 ## How it works
 
-Codex first asks once, in one message, only what it cannot find out itself: screens, real results or font files the capture cannot reach, voiceover or music only, which music, style videos, the end-card line and a time budget. Everything else gets a default you can change.
+Codex asks once, in one message, only what it cannot decide itself: screens behind a sign-in, results made with your product, a track you love, films whose energy you want, a line that must appear, and a time budget. Say "just make it" and it asks nothing.
 
-1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors and fonts. A blocked or failed capture stops the run. Nothing is made up to fill the gap.
-2. **Brief and ideas.** Codex writes a short brief using only the site's own words, plus what to adopt and avoid from your style videos, then gives ten one-line ideas and writes its top three as storylines. You pick one or comment on any of them. If your request already fixes the story, it skips straight to the storyboard.
-3. **Storyboard.** Codex writes a scene list where every cut links one scene into the next, and shows you one finished still frame. You approve it or ask for changes.
-4. **Sound.** Codex picks a music track by feel and tempo, matched to your style videos, cuts the scenes to its beats, and adds a few sound effects only where something visible happens (clicks, whooshes, pops), then mixes to social loudness. These are HeyGen's own sound rules from HyperFrames.
-5. **Build and render.** Codex builds each beat from your motion library when a move fits, then from the HyperFrames registry, and splits the scenes across subagents only if you allow it. It lints and checks the project, opens a live preview, and renders the MP4 locally.
-6. **Review and export.** GPT-6.3 Astra watches and listens to its own render and catches stutter, pacing and sound problems, fixes them (two rounds at most), and checks the MP4 against what X needs.
-
-Say "just make it" to skip the two stops (steps 2 and 3) and get the video with default choices.
+1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors, fonts and the site's images. A blocked or failed capture stops the run, and nothing is made up to fill the gap.
+2. **Material.** Codex gathers the real material: the site's screens and images, plus your recordings, results and font files.
+3. **Idea.** Codex writes ten concepts, as different as it can make them, and builds the strongest. Ask to see the top three first if you want to choose.
+4. **Music.** Your track first, or one chosen by ear from HeyGen's catalog. The picture is cut to it, with effects only where something visible happens.
+5. **Build.** Codex uses whatever serves the idea: HyperFrames' registry of about 450 blocks, the motion skills, real 3D with Three.js, Lottie, generated textures. It works on stills and short drafts until each shot holds.
+6. **Watch and deliver.** GPT-6.3 Astra watches and listens to its own render, holds it against the examples, fixes defects and template smells, and checks the MP4 against what X needs.
 
 ## Install
 
@@ -56,18 +59,20 @@ Set up ChatGPT Launch Video in this folder so I can turn any website link into a
    - git missing: macOS `xcode-select --install`, Windows `winget install Git.Git`, Linux `sudo apt install git`.
    - After an install, if the tool is still not found, tell me to open a new terminal or Codex session and paste this prompt again.
 
-2. Install HeyGen's HyperFrames core skills into this folder. Skip this step if a `hyperframes` skill is already in `./.agents/skills` or `~/.agents/skills`. Otherwise run (the same skills and flags HyperFrames' own installer uses): `npx skills@1.5.13 add https://github.com/heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling --agent codex --copy --full-depth --yes`
+2. Install HeyGen's HyperFrames skills into this folder: the core skills plus three motion skills. Skip this step if `hyperframes`, `motion-doctrine`, `cut-the-curve` and `seam-craft` are all already in `./.agents/skills` or `~/.agents/skills`. Otherwise run (the core skills and flags HyperFrames' own installer uses, plus the motion skills by name): `npx skills@1.5.13 add https://github.com/heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling --skill motion-doctrine --skill cut-the-curve --skill seam-craft --agent codex --copy --full-depth --yes`
 
-3. Install the launch-video skill into this folder: `npx skills add https://github.com/51bodila/chatgpt-launch-video --skill launch-video --agent codex --yes`
-   - Only if I ask for the skills in every folder: tell me first that this changes skills for all my Codex projects, then run `npx hyperframes skills update` and the step 3 command with `--global`.
+3. Install LottieFiles' motion-design skill into this folder. Skip this step if a `motion-design` skill is already in `./.agents/skills` or `~/.agents/skills`. Otherwise run: `npx skills@1.5.13 add https://github.com/LottieFiles/motion-design-skill --skill motion-design --agent codex --copy --yes`
 
-4. Check the setup:
+4. Install the launch-video skill into this folder: `npx skills add https://github.com/51bodila/chatgpt-launch-video --skill launch-video --agent codex --yes`
+   - Only if I ask for the skills in every folder: tell me first that this changes skills for all my Codex projects, then run the commands of steps 2, 3 and 4 with `--global` added.
+
+5. Check the setup:
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
    - In a new empty temporary folder, run `npx hyperframes init astra-test --skip-skills --non-interactive`, then `npx hyperframes render astra-test --quality draft --output astra-test/test.mp4`. Confirm the MP4 exists and is not empty.
 
-5. Music: run `npx hyperframes auth status`. If I'm not signed in, tell me that signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), and sign me in the way it says if I agree. Without it, videos come out without music unless I send my own track. Sound effects need no account.
+6. Music: run `npx hyperframes auth status`. If I'm not signed in, tell me that signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), and sign me in the way it says if I agree. Without it, videos come out without music unless I send my own track. Sound effects need no account.
 
-6. Finish:
+7. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
    - Read the launch-video skill now (in ./.agents/skills/launch-video, or ~/.agents/skills/launch-video after a global install) and follow it.
@@ -78,10 +83,11 @@ What it installs, and where:
 
 | Part | Command (from each project's own docs) | Lands in |
 | --- | --- | --- |
-| HyperFrames core skills | `npx skills@1.5.13 add https://github.com/heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling --agent codex --copy --full-depth --yes` | `./.agents/skills/` |
+| HyperFrames core and motion skills | `npx skills@1.5.13 add https://github.com/heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use --skill reverse-any-video --skill style-sampling --skill motion-doctrine --skill cut-the-curve --skill seam-craft --agent codex --copy --full-depth --yes` | `./.agents/skills/` |
+| LottieFiles motion-design | `npx skills@1.5.13 add https://github.com/LottieFiles/motion-design-skill --skill motion-design --agent codex --copy --yes` | `./.agents/skills/motion-design/` |
 | launch-video skill | `npx skills add https://github.com/51bodila/chatgpt-launch-video --skill launch-video --agent codex --yes` | `./.agents/skills/launch-video/` |
 
-Everything lands in this folder, so nothing changes for your other Codex projects, and Codex's safety check has no global change to refuse. Want it in every folder? Ask for it: the prompt then runs `npx hyperframes skills update` and adds `--global`, which write to `~/.agents/skills/`. The session that ran the install reads the skills straight from disk; later sessions in this folder find `$launch-video` on their own. If one does not, start a new session and run `npx hyperframes skills check`. To update, paste the prompt again.
+Everything lands in this folder, so nothing changes for your other Codex projects, and Codex's safety check has no global change to refuse. Want it in every folder? Ask for it: the prompt then adds `--global` to the three commands, which write to `~/.agents/skills/`. The session that ran the install reads the skills straight from disk; later sessions in this folder find `$launch-video` on their own. If one does not, start a new session and run `npx hyperframes skills check`. To update, paste the prompt again.
 
 ## Usage
 
@@ -92,7 +98,7 @@ $launch-video make a 20 s launch video for https://linear.app
 ```
 
 ```text
-$launch-video same site, in the style of this video: ~/Downloads/reference.mp4
+$launch-video 20 s launch film for https://example.com. Here is a track I love: ~/Music/track.mp3. Match the energy of ~/Downloads/reference.mp4, but don't copy it.
 ```
 
 ```text
@@ -107,7 +113,16 @@ $launch-video 30 s launch video for https://example.com. You can use subagents t
 $launch-video 25 s launch video for https://github.com/you/your-tool. Show these results made with it: ~/Videos/result-1.mp4 ~/Videos/result-2.mp4
 ```
 
-Codex asks its questions in one message (link, optional reference video, font files, a line that must appear, time budget), then follows the steps above. At the end you get the path of each exported MP4, the project folders and the preview URL.
+Codex asks its questions in one message, then follows the steps above. At the end you get the path of each exported MP4, the project folder, the preview URL and one line per shot.
+
+## Examples
+
+| Studio | Paper |
+| --- | --- |
+| [![Studio: a 20 s launch video for this repo](media/studio-poster.jpg)](media/chatgpt-launch-video-studio.mp4) | [![Paper: a 20 s launch video for this repo](media/demo-poster.jpg)](media/chatgpt-launch-video-demo.mp4) |
+| 20 s, made with this repo by GPT-6.3 Astra in Codex. | 20 s, made with this repo by GPT-6.3 Astra in Codex with reasoning set to High, in 20 minutes. One continuous shot with no hard cuts, its moves timed to the beat of a 120 BPM track. |
+
+The films Astra measures itself against are broken down in [references/examples.md](.agents/skills/launch-video/references/examples.md), in words only. They are a bar to beat, never a template: Astra may not copy their idea, shots, copy or music.
 
 ## Teach it your style (motion library)
 
@@ -123,10 +138,12 @@ This is how OpenAI made the motion library for its Astra launch film: "it's a lo
 
 ## Best results with GPT-6.3 Astra
 
-- Pick GPT-6.3 Astra in the Codex model picker. Persistent mode helps long runs: in OpenAI's words it helps the model "work on harder tasks over longer time horizons", is "time aware" and "great at steering along the way". It can also use much more of your plan's limit, so turn it on only when time and usage allow.
-- Put a time budget, and any usage limit, in your request. To let it split the work, use the words OpenAI's director used: `You can use subagents to divide and conquer. In total for all things you have 45 min.`
-- A brand or custom font? Put its file (.otf, .ttf or .woff2) in the folder and say so. A screenshot of a font is not a font file, and without one Codex offers the closest free font.
-- Steer while it works: add a note mid-run, such as `at 0:07 the logo lands too early`.
+- **Give it a track you love**, your own or one you have a license for. Music carries half the film.
+- **Give it one to three films whose energy you want.** It takes how they think, never what they show, and it will not copy them.
+- **Give it real material:** a screen recording of your product doing one real task, results made with it, and your brand's font files (.otf, .ttf or .woff2). A screenshot of a font is not a font file; without one, Codex offers the closest free font.
+- **Give it time.** A rich film takes more than 20 minutes: OpenAI's director gave Astra "6.5h" for its launch film. Put a time budget, and any usage limit, in your request. To let it split the work, use the director's words: `You can use subagents to divide and conquer. In total for all things you have 45 min.`
+- **Persistent mode** in the Codex model picker helps long runs: in OpenAI's words it helps the model "work on harder tasks over longer time horizons", is "time aware" and "great at steering along the way". It can also use much more of your plan's limit, so turn it on only when time and usage allow.
+- **Steer while it works:** add a note mid-run, such as `at 0:07 the logo lands too early`.
 
 ## Requirements
 
@@ -178,11 +195,12 @@ HyperFrames skills ask once before sending a usage note to HeyGen. Say no to ski
 
 | Part | By | License |
 | --- | --- | --- |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) (CLI and skills) | HeyGen | Apache-2.0 |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (CLI, core skills and the motion skills `motion-doctrine`, `cut-the-curve`, `seam-craft`) | HeyGen | Apache-2.0 |
+| [motion-design skill](https://github.com/LottieFiles/motion-design-skill) | LottieFiles | MIT |
 | [GSAP](https://gsap.com) (animation library, comes with HyperFrames) | GreenSock | GreenSock's own license |
 | This repo (launch-video skill, install prompt, docs) | 51bodila | MIT, see [LICENSE](LICENSE) |
 
-The method comes from OpenAI's write-up "What it's like to direct a launch video with GPT-6.3 Astra" (December 2026); short quotes are credited where they appear. This repo does not copy HyperFrames or GSAP files; the install prompt fetches them from their own sources. HeyGen and HyperFrames are HeyGen's names and marks. This project is not made or endorsed by HeyGen, GreenSock or OpenAI.
+The method comes from OpenAI's write-up "What it's like to direct a launch video with GPT-6.3 Astra" (December 2026); short quotes are credited where they appear. This repo copies no HyperFrames, LottieFiles or GSAP files; the install prompt fetches them from their own sources. HeyGen and HyperFrames are HeyGen's names and marks, and LottieFiles is LottieFiles' name and mark. This project is not made or endorsed by HeyGen, LottieFiles, GreenSock or OpenAI.
 
 Every command the skill uses, with its upstream file and line: [docs/SOURCES.md](docs/SOURCES.md). Install evidence: [docs/INSTALL-NOTES.md](docs/INSTALL-NOTES.md).
 

@@ -67,7 +67,7 @@ Codex platforms: `docs/install.md:7` "macOS 12+, Ubuntu 20.04+/Debian 10+, or Wi
 ## Not from upstream
 
 - Node install line: `brew install node` (Homebrew) for macOS, and https://nodejs.org/en/download for other systems. Neither HyperFrames nor Codex documents a Node install command.
-- X sizes in the README come from this repo's skill (`.agents/skills/launch-video/SKILL.md`, step 1 defaults and step 10 export), not from X's own documentation. One size per run by default is this repo's choice.
+- X sizes in the README come from this repo's skill (`.agents/skills/launch-video/SKILL.md` step 1 defaults and `references/finish.md` "Export for X"), not from X's own documentation. One size per run by default is this repo's choice.
 
 ## Folder install (the default since 2026-12-13)
 
@@ -77,3 +77,10 @@ Codex's automatic safety check can refuse `--global` installs because they chang
 - HyperFrames skills: the same call HyperFrames makes in `packages/cli/src/commands/skills.ts` L133-177 (pinned `skills@1.5.13`, source `https://github.com/heygen-com/hyperframes`, one `--skill` per name, `--copy --full-depth --yes`), without `--global` and with `--agent codex`. The names are HyperFrames' core tier, the set `skills update` installs: `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` (`packages/cli/src/utils/skillsManifest.ts` L106-146). `--skill '*'` would also copy the on-demand and repo-internal skills (23 in a test on 2026-12-13), which crowd Codex's skill list.
 - Tested in a clean folder on 2026-12-13: the core install took about 5 s and wrote exactly those six skills to `./.agents/skills/`, with `hyperframes/scripts/plugin-cli.mjs` present; the launch-video install without `--global` wrote `./.agents/skills/launch-video/`.
 - Without `-g, --global` the installer writes to the project (vercel-labs/skills `docs/commands.md`, "Install to user directory instead of project"); the Codex project folder is `.agents/skills/` (`docs/agents.md`).
+
+## Motion skills (added 2026-12-13)
+
+- HeyGen's `motion-doctrine`, `cut-the-curve` and `seam-craft` are repo-native skills marked `metadata.internal: true`, so `hyperframes skills update`, normal discovery and `--all` skip them. A named `--skill <name>` still installs them (HyperFrames `.agents/skills/README.md` L52-56). The install prompt adds the three names to the same HyperFrames call as the core skills.
+- LottieFiles' `motion-design` installs from its own repo with `npx skills@1.5.13 add https://github.com/LottieFiles/motion-design-skill --skill motion-design --agent codex --copy --yes`.
+- Tested in a clean folder on 2026-12-13: the HyperFrames call with nine skills took about 5 s and the LottieFiles call about 1 s; `./.agents/skills/` then held the six core skills, the three HeyGen motion skills and `motion-design`. The launch-video skill installed from a local checkout with all four `references/` files (`examples.md`, `finish.md`, `motion-library.md`, `toolbox.md`).
+- Tested the same day with `--global` added and `HOME` pointed at an empty folder: the skills landed in `~/.agents/skills/` and nothing was written to the project folder.
