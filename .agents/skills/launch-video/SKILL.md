@@ -45,7 +45,7 @@ Send one message, then ask nothing more except at the two stops (steps 4 and 5).
 6. A line that must be said or shown, and the call to action and link for the end card (default: the site's main call to action and its domain).
 7. A time budget for the whole job (default 45 min). For long jobs, say that Persistent mode in the Codex model picker helps.
 
-Then one line of defaults, each one changeable: length 20 s (15-25 s is fine); formats 1080x1350 for the X feed plus 1920x1080; on-screen text in the site's language and in its own words; the product or page the URL points to is the focus; the mood comes from the site and the reference videos; the video is for their own product, or one whose owner lets them show its logo and screens.
+Then one line of defaults, each one changeable: length 20 s (15-25 s is fine); formats 1080x1350 for the X feed plus 1920x1080 (reference videos set the style, never the formats; when only one fits the time budget, make 1080x1350 first); on-screen text in the site's language and in its own words; the product or page the URL points to is the focus; the mood comes from the site and the reference videos; the video is for their own product, or one whose owner lets them show its logo and screens.
 
 Put the usage-note sentence that `/hyperframes` requires in the same message. If the user said "no questions", "no stops" or "just make it", use the defaults, skip both stops and run to the end.
 
