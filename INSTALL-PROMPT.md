@@ -19,5 +19,5 @@ Set up Astra Launch Video on this computer so I can turn any website link into a
 6. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
-   - Read ~/.agents/skills/launch-video/SKILL.md now and follow it for my next message.
+   - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it for my next message.
    - Then ask me exactly: "Send me any website link."
