@@ -30,20 +30,22 @@ This is how OpenAI's director made the Astra launch film in one Codex thread ("W
 - Load `/hyperframes` first, then `/hyperframes-cli` and `/media-use`. If one is missing, tell the user to run the official install, `npx hyperframes skills update` (HyperFrames core skills into `~/.agents/skills`), then start a new Codex session. Ask before running it yourself.
 - Every `npx hyperframes <command>` below means the launcher form from `/hyperframes`: `node "<SKILLS>/hyperframes/scripts/plugin-cli.mjs" <command>`, run inside the project folder. Codex has no TTY, so pin the release with `--cli-version <exact-version>` as `/hyperframes-cli` references/unattended.md says. Never run a project's own scripts instead.
 - Run `npx hyperframes doctor --json` and gate on `.ok`. If FFmpeg or FFprobe is not ok, give the user its hint now. If Chrome is missing or will not start, run `npx hyperframes browser ensure` (or set `HYPERFRAMES_BROWSER_PATH` to an installed Chrome).
-- Run `npx hyperframes auth status`. If not signed in, add one line to step 1's message: signing in to HyperFrames is free and opens HeyGen's music catalog (10,000+ tracks), or they can send their own track (`/media-use` "Sign in"). Sound effects need no account.
+- Run `npx hyperframes auth status` and keep the answer for step 1's music and voice questions. Signing in to HyperFrames is free and gives HeyGen's music catalog (10,000+ tracks), asset search and 3 minutes of Voice Turbo a month on the Free plan (`/media-use` "Sign in"). Sound effects need no account.
 - Work in `launch-video/<site-slug>/`. Write nothing outside it, except the motion library in `~/astra-motion-library/` (references/motion-library.md).
 
 ## 1. Ask once
 
-Send one message with every question, then ask nothing more except at the two stops (steps 4 and 5):
+Send one message, then ask nothing more except at the two stops (steps 4 and 5). Ask only what the user alone can answer and give every other choice as a default they can change: HyperFrames asks nothing "unless only they can answer it (real screens you cannot capture, narrated or music only)" (`/hyperframes` references/story.md).
 
 1. The website URL, if not given.
-2. One to three reference videos to match the style of (optional). Their moves also go into the motion library (references/motion-library.md).
-3. Length (default 20 s).
-4. Formats (default 1080x1350 for the X feed, plus 1920x1080).
-5. A line that must be said or shown (optional).
-6. Their own music track (optional; otherwise music comes from the catalog).
+2. Screens the capture cannot reach. If the product lives behind a sign-in or in an app, ask for 3-6 screenshots or a short screen recording of one real task in it. These are the product's real screens: use them as they are and never draw a screen that has a source.
+3. One to three reference videos to match the style of (optional). Their moves also go into the motion library (references/motion-library.md).
+4. Voice: music only (default) or a voiceover. For a voiceover, ask its language and which voice: a HeyGen voice (the free sign-in includes 3 minutes of Voice Turbo a month) or the free local voice, Kokoro (needs Python 3.10+). `/media-use` references/tts.md wants this choice made before any voice is generated.
+5. Music: their own track; or HeyGen's catalog of 10,000+ tracks, which needs the free HyperFrames sign-in (say whether step 0 found them signed in); or no music. Say plainly that with no track and no sign-in the video has no music.
+6. A line that must be said or shown, and the call to action and link for the end card (default: the site's main call to action and its domain).
 7. A time budget for the whole job (default 45 min). For long jobs, say that Persistent mode in the Codex model picker helps.
+
+Then one line of defaults, each one changeable: length 20 s (15-25 s is fine); formats 1080x1350 for the X feed plus 1920x1080; on-screen text in the site's language and in its own words; the product or page the URL points to is the focus; the mood comes from the site and the reference videos; the video is for their own product, or one whose owner lets them show its logo and screens.
 
 Put the usage-note sentence that `/hyperframes` requires in the same message. If the user said "no questions", "no stops" or "just make it", use the defaults, skip both stops and run to the end.
 
@@ -59,9 +61,9 @@ Hard stops (upstream rules, closely paraphrased):
 - A non-zero exit, JSON `ok: false`, or a `BLOCKED.md` in the output folder means the capture failed. Do not build, render, or infer any brand or design data from its partial files.
 - Exit 0 and files on disk are not success. Require this run's JSON `ok: true`, no `BLOCKED.md`, and artifacts usable for a video. "very little text content" with an empty asset catalog is unusable even with `ok: true`.
 - Retry into a fresh folder (`capture-02`, `capture-03`). Never merge or reuse a failed attempt. For a slow page, raise `--timeout` (navigation) or `--capture-budget` (work after navigation) on the retry.
-- After three failed attempts, stop and tell the user what the JSON said (`lastPhase`, warnings). Never invent copy, colors, logos or screens to fill the gap.
+- After three failed attempts, stop and tell the user what the JSON said (`lastPhase`, warnings). Ask once for screenshots or a screen recording and the product's own one-line description, and build only from those. Never invent copy, colors, logos or screens to fill the gap.
 
-The successful capture folder is a normal HyperFrames project. Build in it.
+The successful capture folder is a normal HyperFrames project. Build in it. Put the user's own screens or recording (step 1, question 2) in its `assets/` and use them for every part of the product the capture could not reach.
 
 ## 3. Write the brief
 
@@ -104,6 +106,7 @@ Follow `/hyperframes` references/sound.md and `/media-use`. The music is the clo
 3. **Cut to the music.** Add it as an `<audio>` with `data-timeline-role="music"`, run `npx hyperframes beats --json`, and land the payoff and the end card on strong beats. Trust the beats only on rhythmic stretches (`bpmConfidence`); on calm music cut on phrase and energy changes from `npx hyperframes audio <track> --only sections,onsets,moments --json`. A move that lands on a hit starts 40-190 ms early, and the hit itself is a 0 ms set, never eased (film.md "On music").
 4. **Effects only where something visible happens** (sound.md section 4): a click on a real cursor click, a whoosh on a scene cut or a big fast card, a soft key tick on text typing in, a pop on a badge, chip or number landing, and one riser into impact for the payoff. Get each with `npx hyperframes media-use resolve --type sfx --intent "<sound>" --project <dir>` (free from Openverse and the bundled library, no account). Rotate two or three takes of a repeated sound. No synthesized tones, chimes or dings.
 5. **Sync and mix.** Line up each effect's first strong transient (`npx hyperframes audio <file> --json`, `onsets.events` with strength 0.5 or more) one frame after its picture; a riser lines up its peak instead. Hits sit 3-6 dB over the bed, and a bed with its energy under 150 Hz plays as nothing on a phone. Put every effect on one lane. Bring the bed to the target with `npx hyperframes normalize-audio --target <music-id> --write` (default -16 LUFS; `--reference <id>` matches one clip to another), keep each file's true peak at -1 dBTP or lower and the mix near -16 to -14 LUFS (sound.md section 5); fades, ducking and a final limiter are in `/media-use` references/mixing.md.
+6. **Voice, only if the user asked for one in step 1.** Write the lines after the storyboard; the screen never repeats a spoken sentence word for word (story.md section 6). Generate the voice the user chose through `/media-use` (references/tts.md), cut to the voice, keep the music under it (references/mixing.md), and add captions only if asked (`/hyperframes` references/captions.md).
 
 ## 7. Build
 

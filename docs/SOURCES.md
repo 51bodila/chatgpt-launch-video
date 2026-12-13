@@ -62,6 +62,19 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 | 8 | Review notes format, P0 first, second pass only for open P0s, `REVIEW.md` | `skills/hyperframes/references/review.md` L32-49 |
 | 9 | HyperFrames MP4 render already writes `+faststart` and 4:2:0 by default | `packages/engine/src/services/chunkEncoder.ts` L925-927; `skills/hyperframes-cli/references/preview-render.md` L134 |
 
+## Questions (SKILL.md step 1)
+
+| Rule | Upstream source |
+| --- | --- |
+| Ask only what the user alone can answer ("real screens you cannot capture, narrated or music only"); everything else is one assumption line | `skills/hyperframes/references/story.md` L29 |
+| Show real things from their source: the product's screens, the brand's logo | `skills/hyperframes/SKILL.md` L16 |
+| No voiceover unless asked; the screen never repeats a spoken sentence | `skills/hyperframes/SKILL.md` L16; `skills/hyperframes/references/story.md` L89 |
+| Voice choice before any voice is generated: HeyGen voice after the sign-in check, or local Kokoro | `skills/media-use/audio/references/tts.md` L7; `skills/media-use/references/setup-providers.md` L71, L108 |
+| Free sign-in gives the music catalog, asset search and 3 min of Voice Turbo a month | `skills/media-use/SKILL.md` L34 |
+| End card: the mark, the name and the call to action land and hold 2-3 s | `skills/hyperframes/references/story.md` L75 |
+| On-screen copy is the source's own words | `skills/hyperframes/references/story.md` L12 |
+| Captions only if asked | `skills/hyperframes/SKILL.md` L16; `skills/hyperframes/references/captions.md` |
+
 ## Method from OpenAI's write-up
 
 Source: OpenAI, "What it's like to direct a launch video with GPT-6.3 Astra" (December 2026), as pasted by the repo owner on 2026-12-13. Quotes below are verbatim.

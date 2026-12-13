@@ -17,6 +17,8 @@ HyperFrames is the engine, but on its own it is hard to set up for a first video
 
 ## How it works
 
+Codex first asks once, in one message, only what it cannot find out itself: screens behind a sign-in, voiceover or music only, which music, style videos, the end-card line and a time budget. Everything else gets a default you can change.
+
 1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors and fonts. A blocked or failed capture stops the run. Nothing is made up to fill the gap.
 2. **Brief and ideas.** Codex writes a short brief using only the site's own words, then gives ten one-line ideas and writes its top three as storylines. You pick one or comment on any of them.
 3. **Storyboard.** Codex writes a scene list where every cut links one scene into the next, and shows you one finished still frame. You approve it or ask for changes.
