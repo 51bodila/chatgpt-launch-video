@@ -12,6 +12,7 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 - Use the site's real copy, verbatim, and its real logo, colors and fonts from the capture. Never redraw a logo or stand in a colored square for it.
 - Never claim a feature, number, customer or comparison the site does not state. Never derive a number ("40 min to 2 min" is not "20x faster"). If the site does not say it, leave it out.
 - Show the product through its captured screens. Never invent UI; a screen you cannot get is a labelled placeholder.
+- Frame out what works against the product on a captured screen (0 stars or forks, a tiny follower count, an outdated name) by cropping or moving the camera. Never raise a number.
 - A failed capture (`ok: false`, non-zero exit, `BLOCKED.md`) is a hard stop. Take nothing from its partial files.
 
 ## Motion quality
@@ -19,6 +20,7 @@ This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook 
 - Realistic physics and easing: things have weight. Arrivals land on a long ease-out, exits accelerate and run shorter than entrances, springs bounce position and size but never opacity or color, fast moves carry motion blur. Details: `/hyperframes` references/motion.md.
 - No flat 2D warping, morphing, liquify or wobble of a still image (screenshot, photo, generated image) to fake motion. Move real layers in space, push a camera with parallax, or rebuild the moving part in HTML. Container morphs between UI elements, as motion.md describes, are fine.
 - No idle breathing, floating or pulsing loops on titles or UI. Motion must cause or show something.
+- One continuous film: every cut is a link (the object carries on into the next scene, the camera moves through an element, or a fast whip pan with motion blur). Never cut or fade through an empty, white or black frame.
 - Describe motion, not just looks: in `SPEC.md`, `STORYBOARD.md` and any prompt, each shot says what moves, from where to where, for how long, on which ease, and what triggers it.
 - Check motion between frames, not only at key frames: `snapshot --range START,END --frames 8` around every hero move, and the seam strips from `snapshot --review` at every cut.
 

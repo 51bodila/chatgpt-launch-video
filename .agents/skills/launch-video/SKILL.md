@@ -9,12 +9,12 @@ This skill owns the order of steps and the stops. How to write, check and render
 
 ## Rules for every run
 
-- Truth: use the site's real copy (verbatim), real logo, colors and fonts from the capture. Never claim a feature, number, customer or comparison the site does not state, and never derive a number. Never redraw a logo or invent UI; show the product through its captured screens.
+- Truth: use the site's real copy (verbatim), real logo, colors and fonts from the capture. Never claim a feature, number, customer or comparison the site does not state, and never derive a number. Never redraw a logo or invent UI; show the product through its captured screens. Frame out anything on a screen that works against the product, such as 0 stars or forks, a tiny follower count or an outdated name: crop it or move the camera off it, and never raise a number.
 - Motion: things have weight. Arrivals land on a long ease-out, exits are faster than entrances, springs move position and size but never opacity or color. No flat 2D warping, morphing or wobble of a still image to fake motion: move real layers, push a camera with parallax, or rebuild the moving part in HTML. No idle floating or pulsing loops. Details: `/hyperframes` references/motion.md.
 - Describe motion, not just looks: every shot in `SPEC.md` and `STORYBOARD.md` says what moves, from where to where, how long, on which ease.
 - Check motion between frames, not only at key frames (step 9).
 - Sound: every launch video gets a music bed and a few exact sound effects, by `/hyperframes` references/sound.md (step 6). Silence only if the user asks for it.
-- Connections: every cut is a link, where something in one scene becomes something in the next. In OpenAI's GPT-6.3 Astra launch film, the dot that shows Codex working became the decimal point in "6.3". Plan the link for each cut in `STORYBOARD.md`.
+- Connections: one continuous film, never a slideshow. Every cut is a link, where something in one scene becomes something in the next. In OpenAI's GPT-6.3 Astra launch film, the dot that shows Codex working became the decimal point in "6.3". A link is one of three moves: the object carries on (a card turns into the phone screen, an icon flies in and opens the next screen), the camera moves through an element into the next scene, or a fast whip pan with motion blur. Never cut or fade through an empty, white or black frame, and never cut to a frame with no tie to the one before. When the story allows, one hero object (the product's mark, the cursor, the pasted link) travels through every scene, and the camera never sits fully still. Plan the link for each cut in `STORYBOARD.md`.
 
 ## Working mode
 
@@ -145,7 +145,7 @@ Watch each rendered MP4 as a first-time viewer on a phone.
 - Frame-rate stutter: in OpenAI's film, Astra caught hands moving at 24 fps inside a 60 fps video. On every fast move, step through each frame (`npx hyperframes snapshot --range START,END --frames <fps x seconds>`) and look for repeated frames. The usual causes are a clip at a lower frame rate than the render, or stepped animation: match the frame rates or retime the move.
 - Sound: `npx hyperframes audio renders/<file>.mp4 --json`. Music runs the whole film, enters on a strong bar and ends on a bar under the end card; every effect has a cause on screen and lands on it; no take repeats on every cut; the mix sits near -16 to -14 LUFS with true peak at or below -1 dBTP. If you did not hear it, say it was measured, not heard.
 
-Fix in this order: text cut off or outside the safe box; copy unreadable at phone size or on screen shorter than its read time; timing jumps at cuts, stutter, or things that pop on with no move; a logo that is not the site's file, or is distorted, recolored or docked in a corner; silence, clipping or sound off the picture; any claim `BRIEF.md` does not support. Write each note as `t=4.2s · where · problem -> change` (references/review.md section 3), fix, re-render, look again. After two rounds, stop and list what is left in `REVIEW.md`.
+Fix in this order: text cut off or outside the safe box; copy unreadable at phone size or on screen shorter than its read time; timing jumps at cuts, a cut through an empty, white or black frame or with no link to the scene before, stutter, or things that pop on with no move; a logo that is not the site's file, or is distorted, recolored or docked in a corner; silence, clipping or sound off the picture; any claim `BRIEF.md` does not support. Write each note as `t=4.2s · where · problem -> change` (references/review.md section 3), fix, re-render, look again. After two rounds, stop and list what is left in `REVIEW.md`.
 
 ## 10. Export for X and report
 
