@@ -57,6 +57,7 @@ Set up ChatGPT Launch Video on this computer so I can turn any website link into
 2. Install the HyperFrames skills (HeyGen's command for Codex, writes to ~/.agents/skills): `npx hyperframes skills update`
 
 3. Install the launch-video skill: `npx skills add https://github.com/51bodila/chatgpt-launch-video --skill launch-video --agent codex --global --yes`
+   - If Codex refuses a global install in step 2 or 3 (its safety check can block changes that reach future projects), install both into this folder instead: `npx skills@1.5.13 add https://github.com/heygen-com/hyperframes --skill '*' --agent codex --copy --full-depth --yes`, then the step 3 command without `--global`. The skills then live in `./.agents/skills/`: read them from there and make the video in this folder.
 
 4. Check the setup:
    - Run `npx hyperframes doctor`. If Chrome is missing, run `npx hyperframes browser ensure`. If anything else fails, tell me what it says and how to fix it.
@@ -67,7 +68,7 @@ Set up ChatGPT Launch Video on this computer so I can turn any website link into
 6. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
-   - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it.
+   - Read the launch-video skill now (in ~/.agents/skills/launch-video, or ./.agents/skills/launch-video after a folder install) and follow it.
    - If I already asked for a video, go on with that request now. Otherwise ask me exactly: "Send me any website link."
 ```
 

@@ -68,3 +68,10 @@ Codex platforms: `docs/install.md:7` "macOS 12+, Ubuntu 20.04+/Debian 10+, or Wi
 
 - Node install line: `brew install node` (Homebrew) for macOS, and https://nodejs.org/en/download for other systems. Neither HyperFrames nor Codex documents a Node install command.
 - X sizes in the README come from this repo's skill (`.agents/skills/launch-video/SKILL.md`, step 1 defaults and step 9 export), not from X's own documentation.
+
+## Folder install when a global install is refused
+
+Codex's automatic safety check can refuse `--global` installs because they change instructions for future projects (seen in a GPT-6.3 Astra run, December 2026). The fallback installs into the current folder:
+
+- HyperFrames skills: the same call HyperFrames makes in `packages/cli/src/commands/skills.ts` (pinned `skills@1.5.13`, source `https://github.com/heygen-com/hyperframes`, `--skill '*'` for all skills, `--copy --full-depth --yes`), without `--global` and with `--agent codex`.
+- Without `-g, --global` the installer writes to the project (vercel-labs/skills `docs/commands.md`, "Install to user directory instead of project"); the Codex project folder is `.agents/skills/` (`docs/agents.md`).
