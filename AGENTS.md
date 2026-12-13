@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook that turns a website URL into a launch video by delegating to HeyGen HyperFrames (Apache-2.0). These rules apply to every change and every run. The run-time rules are also inside the skill ("Rules for every run"), so they travel with the installed copy.
+This repo holds one Codex skill, `.agents/skills/launch-video/`: a thin runbook that turns a website URL into a launch video by delegating to HeyGen HyperFrames (Apache-2.0). Asked to install this repo or to make a video with it: do the steps in `INSTALL-PROMPT.md`, then follow `.agents/skills/launch-video/SKILL.md`. These rules apply to every change and every run. The run-time rules are also inside the skill ("Rules for every run"), so they travel with the installed copy.
 
 ## No invented tools
 

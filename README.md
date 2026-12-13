@@ -6,6 +6,17 @@ One Codex skill that makes launch videos the way OpenAI described making its GPT
 
 Built for GPT-6.3 Astra in Codex. It also works with other Codex models.
 
+## Quick start
+
+Paste this repo's link into Codex and ask for a video:
+
+```text
+https://github.com/51bodila/chatgpt-launch-video
+Make me a 20 s launch video for https://your-site.com
+```
+
+Codex, or any agent given this link: do the steps in [INSTALL-PROMPT.md](INSTALL-PROMPT.md) first, asking before any system package, then follow `.agents/skills/launch-video/SKILL.md` to make the video.
+
 ## Why this repo
 
 HyperFrames is the engine, but on its own it is hard to set up for a first video:
@@ -56,8 +67,8 @@ Set up ChatGPT Launch Video on this computer so I can turn any website link into
 6. Finish:
    - Tell me in a short list what got installed and where.
    - Tell me that HyperFrames skills may offer to send a usage note to HeyGen, and that I can say no (or set HYPERFRAMES_NO_TELEMETRY=1).
-   - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it for my next message.
-   - Then ask me exactly: "Send me any website link."
+   - Read the launch-video skill in ~/.agents/skills/launch-video now and follow it.
+   - If I already asked for a video, go on with that request now. Otherwise ask me exactly: "Send me any website link."
 ```
 
 What it installs, and where:
