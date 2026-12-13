@@ -17,7 +17,7 @@ HyperFrames is the engine, but on its own it is hard to set up for a first video
 
 ## How it works
 
-Codex first asks once, in one message, only what it cannot find out itself: screens behind a sign-in, voiceover or music only, which music, style videos, the end-card line and a time budget. Everything else gets a default you can change.
+Codex first asks once, in one message, only what it cannot find out itself: screens or real results the capture cannot reach, voiceover or music only, which music, style videos, the end-card line and a time budget. Everything else gets a default you can change.
 
 1. **Capture.** HyperFrames opens the site in headless Chrome (`npx hyperframes capture <url> --json`) and saves screenshots, the visible copy, logos, colors and fonts. A blocked or failed capture stops the run. Nothing is made up to fill the gap.
 2. **Brief and ideas.** Codex writes a short brief using only the site's own words, then gives ten one-line ideas and writes its top three as storylines. You pick one or comment on any of them.
@@ -87,6 +87,10 @@ $launch-video 15 s teaser for https://example.com, 1080x1920 only, just make it
 
 ```text
 $launch-video 30 s launch video for https://example.com. You can use subagents to divide and conquer. In total for all things you have 45 min.
+```
+
+```text
+$launch-video 25 s launch video for https://github.com/you/your-tool. Show these results made with it: ~/Videos/result-1.mp4 ~/Videos/result-2.mp4
 ```
 
 Codex asks its questions in one message (link, optional reference video, length, formats, a line that must appear), then follows the steps above. At the end you get the path of each exported MP4, the project folders and the preview URL.

@@ -38,8 +38,8 @@ This is how OpenAI's director made the Astra launch film in one Codex thread ("W
 Send one message, then ask nothing more except at the two stops (steps 4 and 5). Ask only what the user alone can answer and give every other choice as a default they can change: HyperFrames asks nothing "unless only they can answer it (real screens you cannot capture, narrated or music only)" (`/hyperframes` references/story.md).
 
 1. The website URL, if not given.
-2. Screens the capture cannot reach. If the product lives behind a sign-in or in an app, ask for 3-6 screenshots or a short screen recording of one real task in it. These are the product's real screens: use them as they are and never draw a screen that has a source.
-3. One to three reference videos to match the style of (optional). Their moves also go into the motion library (references/motion-library.md).
+2. Screens and results the capture cannot reach. If the product lives behind a sign-in or in an app, ask for 3-6 screenshots or a short screen recording of one real task in it. If the product makes something (videos, images, sites), ask for 2-4 real results made with it; they play in the proof scenes, each labeled as made with the product. Use real screens and results as they are, never draw one that has a source, and never show anything as made with the product unless it was.
+3. One to three reference videos to match the style of (optional). Only their moves are used, through the motion library (references/motion-library.md); their footage never appears in the video.
 4. Voice: music only (default) or a voiceover. For a voiceover, ask its language and which voice: a HeyGen voice (the free sign-in includes 3 minutes of Voice Turbo a month) or the free local voice, Kokoro (needs Python 3.10+). `/media-use` references/tts.md wants this choice made before any voice is generated.
 5. Music: their own track; or HeyGen's catalog of 10,000+ tracks, which needs the free HyperFrames sign-in (say whether step 0 found them signed in); or no music. Say plainly that with no track and no sign-in the video has no music.
 6. A line that must be said or shown, and the call to action and link for the end card (default: the site's main call to action and its domain).
@@ -63,7 +63,7 @@ Hard stops (upstream rules, closely paraphrased):
 - Retry into a fresh folder (`capture-02`, `capture-03`). Never merge or reuse a failed attempt. For a slow page, raise `--timeout` (navigation) or `--capture-budget` (work after navigation) on the retry.
 - After three failed attempts, stop and tell the user what the JSON said (`lastPhase`, warnings). Ask once for screenshots or a screen recording and the product's own one-line description, and build only from those. Never invent copy, colors, logos or screens to fill the gap.
 
-The successful capture folder is a normal HyperFrames project. Build in it. Put the user's own screens or recording (step 1, question 2) in its `assets/` and use them for every part of the product the capture could not reach.
+The successful capture folder is a normal HyperFrames project. Build in it. Put the user's own screens, recordings and results (step 1, question 2) in its `assets/` and use them for every part of the product the capture could not reach. A video plays as a `<video>`, muted unless `data-has-audio="true"` (`/hyperframes` SKILL.md).
 
 ## 3. Write the brief
 

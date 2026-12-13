@@ -68,6 +68,7 @@ Everything the `launch-video` skill relies on, traced to the upstream file and l
 | --- | --- |
 | Ask only what the user alone can answer ("real screens you cannot capture, narrated or music only"); everything else is one assumption line | `skills/hyperframes/references/story.md` L29 |
 | Show real things from their source: the product's screens, the brand's logo | `skills/hyperframes/SKILL.md` L16 |
+| The user's videos play as `<video>`, muted unless `data-has-audio="true"` | `skills/hyperframes/SKILL.md` L28 |
 | No voiceover unless asked; the screen never repeats a spoken sentence | `skills/hyperframes/SKILL.md` L16; `skills/hyperframes/references/story.md` L89 |
 | Voice choice before any voice is generated: HeyGen voice after the sign-in check, or local Kokoro | `skills/media-use/audio/references/tts.md` L7; `skills/media-use/references/setup-providers.md` L71, L108 |
 | Free sign-in gives the music catalog, asset search and 3 min of Voice Turbo a month | `skills/media-use/SKILL.md` L34 |
