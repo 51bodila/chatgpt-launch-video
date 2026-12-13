@@ -112,7 +112,6 @@ This is how OpenAI made the motion library for its Astra launch film: "it's a lo
 - Pick GPT-6.3 Astra and turn on Persistent mode in the Codex model picker. In OpenAI's words, it helps the model "work on harder tasks over longer time horizons" and is "time aware".
 - Give it a time budget and let it split the work, in the words OpenAI's director used: `You can use subagents to divide and conquer. In total for all things you have 45 min.`
 - Steer while it works: add a note mid-run, such as `at 0:07 the logo lands too early`. OpenAI calls Persistent mode "great at steering along the way".
-- On ChatGPT Plus, add `I'm on Plus, save usage` to your request. The skill then runs in lean mode: Medium reasoning without Persistent or Fast mode, two subagents at most, one format first, draft renders until the final one, and one fix round.
 
 ## Requirements
 

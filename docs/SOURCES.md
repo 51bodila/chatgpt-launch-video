@@ -91,14 +91,6 @@ Source: OpenAI, "What it's like to direct a launch video with GPT-6.3 Astra" (De
 | Step 6: music by ear | Astra "used audio and video understanding to evaluate which ones would fit well to the pacing of the video, match the sound effects and even BPM match and tweak the transition". |
 | Native audio and video | @OpenAIDevs on X: GPT-6.3 Astra "natively understands audio and video." |
 
-## Lean mode (SKILL.md "Working mode")
-
-| Rule | Source |
-| --- | --- |
-| Usage grows with larger inputs and outputs, higher reasoning settings, Fast mode and multi-step tasks; limits run over a five-hour and a weekly window | OpenAI Help Center, "Managing usage with GPT-6 Astra in Work and Codex" (article 20001516) |
-| Persistent mode spends far more tokens than the fixed reasoning levels | Codex docs on learn.chatgpt.com (Persistent mode), checked December 2026 |
-| The two-subagent cap, one format first, draft renders until the final, one fix round | Not from upstream: this repo's own rule for small plans |
-
 ## Motion library (references/motion-library.md)
 
 | Step | Command or rule | Upstream source |

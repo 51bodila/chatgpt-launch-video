@@ -20,17 +20,10 @@ This skill owns the order of steps and the stops. How to write, check and render
 
 This is how OpenAI's director made the Astra launch film in one Codex thread ("What it's like to direct a launch video with GPT-6.3 Astra", OpenAI, December 2026).
 
-- **Best run:** GPT-6.3 Astra in Persistent mode, which the user picks in the Codex model picker, on a plan with room for it (see lean mode). It is time aware and keeps going across long renders. Steering that arrives mid-run gets folded in without a restart; a question like "how much longer?" gets an answer while the work goes on.
+- **Best run:** GPT-6.3 Astra in Persistent mode, which the user picks in the Codex model picker. It is time aware and keeps going across long renders. Steering that arrives mid-run gets folded in without a restart; a question like "how much longer?" gets an answer while the work goes on.
 - **Time budget:** plan the whole job to the user's budget (step 1, default 45 min) and say at each stop how much is left.
 - **Subagents:** split the build the way the director asked for it: "You can use subagents to divide and conquer. In total for all things you have <budget>." Give each subagent one scene, one format or one library item, in its own folder, and never two subagents on one file. Pass each one the launcher convention and these rules (`/hyperframes` references/plugin-installation.md). The lead keeps the storyboard, the music, the assembly and the final review.
 - **Motion library:** read `~/astra-motion-library/LIBRARY.md` if it exists, and build from it (references/motion-library.md).
-- **Lean mode** (ChatGPT Plus, or whenever the user asks to save usage). OpenAI says usage grows with larger inputs and outputs, higher reasoning settings, Fast mode and multi-step tasks, and Persistent mode spends far more tokens. Aim for the best video the budget allows, without running out of usage:
-  - tell the user to run Medium reasoning with Fast mode and Persistent mode off;
-  - at most two subagents, only to build scenes in parallel; the lead does everything else;
-  - one format first; build the next only after the user approves the first;
-  - study references and renders through contact sheets, `npx hyperframes snapshot` stills and `npx hyperframes audio --json`; watch video natively only in short ranges (a reference's best 5-10 s, the frames around a cut);
-  - draft renders while iterating, one delivery render at the end;
-  - one self-review fix round, then list what is left in `REVIEW.md`.
 
 ## 0. Setup
 
@@ -50,7 +43,7 @@ Send one message, then ask nothing more except at the two stops (steps 4 and 5).
 4. Voice: music only (default) or a voiceover. For a voiceover, ask its language and which voice: a HeyGen voice (the free sign-in includes 3 minutes of Voice Turbo a month) or the free local voice, Kokoro (needs Python 3.10+). `/media-use` references/tts.md wants this choice made before any voice is generated.
 5. Music: their own track; or HeyGen's catalog of 10,000+ tracks, which needs the free HyperFrames sign-in (say whether step 0 found them signed in); or no music. Say plainly that with no track and no sign-in the video has no music.
 6. A line that must be said or shown, and the call to action and link for the end card (default: the site's main call to action and its domain).
-7. A time budget for the whole job (default 45 min), and whether usage is tight, for example on ChatGPT Plus; then run in lean mode (Working mode). On a larger plan, for long jobs, say that Persistent mode in the Codex model picker helps.
+7. A time budget for the whole job (default 45 min). For long jobs, say that Persistent mode in the Codex model picker helps.
 
 Then one line of defaults, each one changeable: length 20 s (15-25 s is fine); formats 1080x1350 for the X feed plus 1920x1080; on-screen text in the site's language and in its own words; the product or page the URL points to is the focus; the mood comes from the site and the reference videos; the video is for their own product, or one whose owner lets them show its logo and screens.
 
